@@ -1,7 +1,5 @@
 name: engine
 on:
-  push:
-    paths: ['.github/workflows/engine.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,30 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: vendor
-        run: |
-          set -e
-          npm pack mind-ar@latest
-          tar -xzf mind-ar-*.tgz
-          ls -la package/dist
-          cp package/dist/mindar-image-three.prod.js ./mindar-image-three.prod.js
-          cp package/dist/mindar-image.prod.js ./mindar-image.prod.js
-          rm -rf package mind-ar-*.tgz
-          npm pack three@0.150.1
-          tar -xzf three-*.tgz
-          ls -la package/build
-          cp package/build/three.min.js ./three.min.js
-          cp package/build/three.module.js ./three.module.js
-          rm -rf package three-*.tgz
-          wc -c mindar-image-three.prod.js mindar-image.prod.js three.min.js three.module.js
-          head -c 120 mindar-image-three.prod.js; echo
+      - name: download
+        run: curl -L -f -o mindar-image-three.prod.js https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js
       - name: commit
         run: |
-          git config user.name "engine-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add mindar-image-three.prod.js mindar-image.prod.js three.min.js three.module.js
-          git commit -m "Vendor AR engine and three" || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add mindar-image-three.prod.js
+          git commit -m "Add MindAR engine" || echo "No changes to commit"
           git push
