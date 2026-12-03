@@ -1,0 +1,26 @@
+name: engine
+on:
+  push:
+    paths: ['.github/workflows/engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          curl -fsSL -o mindar-image-three.prod.js https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js || \
+          curl -fsSL -o mindar-image-three.prod.js https://unpkg.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js || \
+          curl -fsSL -o mindar-image-three.prod.js https://registry.npmmirror.com/mind-ar/1.2.5/files/dist/mindar-image-three.prod.js
+          test -s mindar-image-three.prod.js
+          wc -c mindar-image-three.prod.js
+      - name: commit
+        run: |
+          git config user.name "engine-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add mindar-image-three.prod.js
+          git commit -m "Add MindAR engine" || exit 0
+          git push
