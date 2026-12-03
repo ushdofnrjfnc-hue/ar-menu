@@ -198,14 +198,14 @@ h2{font-size:20px;margin:0 0 8px}
     <div id="status">Проверка…</div>
     <div id="dl" class="hide"><div id="dlbar"><i id="dlfill"></i></div><div id="dltxt"></div></div>
     <ul id="checks"></ul>
-    <details id="logbox" open><summary>Журнал загрузки движка</summary><pre id="log"></pre></details>
+    <details id="logbox"><summary>Журнал загрузки движка</summary><pre id="log"></pre></details>
     <div class="row3">
       <button class="mini" id="retry">Повторить</button>
       <button class="mini" id="clearcache">Сбросить кэш</button>
       <button class="mini" id="openfile">Открыть файл</button>
     </div>
     <div id="filewrap"><button class="ghost">Выбрать файл движка вручную</button><input id="file" type="file" accept=".js,text/javascript"></div>
-    <p class="note">Журнал показывает точный шаг: адрес, код ответа, размер, способ запуска и результат. По нему видно, где именно останавливается загрузка.</p>
+    <p class="note">Блюдо всегда стоит вертикально по реальной вертикали мира и повернуто к камере, поэтому его видно сбоку и на столе, и на поднятой карточке. На iPhone разрешите доступ к датчикам движения при первом запуске камеры.</p>
   </div>
 </div>
 
@@ -251,12 +251,12 @@ var SENS={soft:{warm:2,miss:14,cf:0.001,beta:0.08},std:{warm:5,miss:10,cf:0.0008
 var P={scale:1,spin:0.35,steam:40,light:1,auto:true,hold:300,sens:'soft',diag:true,dist:2.6,wire:false,grid:false,theme:'coal'};
 var LOCAL=['./mindar-image-three.prod.js','./js/mindar-image-three.prod.js','./vendor/mindar-image-three.prod.js','./dist/mindar-image-three.prod.js'];
 var REMOTE=[
- 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
- 'https://fastly.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
- 'https://gcore.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
- 'https://unpkg.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
- 'https://registry.npmmirror.com/mind-ar/1.2.5/files/dist/mindar-image-three.prod.js',
- 'https://npm.elemecdn.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js'
+ 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-three.prod.js',
+ 'https://fastly.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-three.prod.js',
+ 'https://gcore.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-three.prod.js',
+ 'https://unpkg.com/mind-ar@1.2.2/dist/mindar-image-three.prod.js',
+ 'https://registry.npmmirror.com/mind-ar/1.2.2/files/dist/mindar-image-three.prod.js',
+ 'https://npm.elemecdn.com/mind-ar/1.2.2/dist/mindar-image-three.prod.js'
 ];
 var THREE_LOCAL=['./three.min.js','./js/three.min.js','./vendor/three.min.js'];
 var THREE_MOD=['./three.module.js','./js/three.module.js'];
@@ -267,6 +267,7 @@ var raw=-1,rawSince=0,shown=-1,lastCommit=0,lostAt=0,running=false;
 var events=0,lastEvent='нет',fps=0,fpsN=0,fpsT=0;
 var targetSrc='./targets.mind',srcLabel='файл targets.mind';
 var photos=[null,null,null],photoFull=[null,null,null],curTest=0;
+var worldUp={x:0,y:1,z:0},orientAttached=false;
 var T3={r:null,scene:null,cam:null,model:null,steam:null,lights:null,clock:null,raf:0,grid:null,glow:null,dust:null,dustSp:null,
  az:0.7,pol:1.02,taz:0.7,tpol:1.02,dist:2.6,tdist:2.6,spin:0};
 
@@ -294,8 +295,8 @@ function dlShow(got,total,label){$('dl').classList.remove('hide');
  $('dltxt').textContent=label+' • '+mb(got)+(total?' из '+mb(total):'');}
 function dlHide(){$('dl').classList.add('hide');}
 
-function loadCart(){try{JSON.parse(localStorage.getItem('armenu-cart7')||'[]').forEach(function(q,i){if(q>0&&DISHES[i])cart[i]=q;});}catch(e){}}
-function saveCart(){try{localStorage.setItem('armenu-cart7',JSON.stringify(DISHES.map(function(d,i){return cart[i]||0;})));}catch(e){}}
+function loadCart(){try{JSON.parse(localStorage.getItem('armenu-cart8')||'[]').forEach(function(q,i){if(q>0&&DISHES[i])cart[i]=q;});}catch(e){}}
+function saveCart(){try{localStorage.setItem('armenu-cart8',JSON.stringify(DISHES.map(function(d,i){return cart[i]||0;})));}catch(e){}}
 function renderCart(){
  var n=0,t=0;DISHES.forEach(function(d,i){var q=cart[i]||0;n+=q;t+=q*d.price;});
  $('cartbtn').textContent='Корзина: '+n+(n?' • '+t+' р.':'');
@@ -333,8 +334,7 @@ function findMindAR(){
 function normalize(){
  var C=findMindAR();if(!C)return false;
  window.MINDAR=window.MINDAR||{};window.MINDAR.IMAGE=window.MINDAR.IMAGE||{};
- window.MINDAR.IMAGE.MindARThree=C;
- return true;
+ window.MINDAR.IMAGE.MindARThree=C;return true;
 }
 function getThree(){
  if(window.MINDAR&&window.MINDAR.IMAGE&&window.MINDAR.IMAGE.THREE)return window.MINDAR.IMAGE.THREE;
@@ -343,6 +343,7 @@ function getThree(){
 }
 function abs(u){return new URL(u,location.href).href;}
 function looksHTML(t){var s=t.slice(0,300).toLowerCase();return s.indexOf('<!doctype')>=0||s.indexOf('<html')>=0;}
+function looksESM(t){return /^\s*import[\s{]/.test(t.slice(0,400));}
 function tagLoad(url,ms){
  return new Promise(function(res,rej){
   var s=document.createElement('script'),done=false;
@@ -378,21 +379,13 @@ async function grab(url,label){
  }finally{clearInterval(iv);}
 }
 async function tryExecute(url,text){
+ if(looksESM(text)){log('файл является ES-модулем с внешними импортами, нужна самодостаточная сборка');return false;}
  log('способ 1: обычный тег');
  try{await tagLoad(abs(url),25000);if(normalize()){log('успех: MindAR найден после тега');return true;}log('тег исполнился, MindAR не появился');}
  catch(e){log('тег: '+e.message);}
  log('способ 2: blob');
  try{await blobLoad(text);if(normalize()){log('успех: MindAR найден после blob');return true;}log('blob исполнился, MindAR не появился');}
  catch(e){log('blob: '+e.message);}
- log('способ 3: ES-модуль');
- try{
-  var ns=await import(abs(url));
-  var C=(ns&&ns.MindARThree)||(ns&&ns.default&&ns.default.MindARThree)||(ns&&ns.default&&ns.default.IMAGE&&ns.default.IMAGE.MindARThree);
-  if(ns&&ns.THREE&&!window.THREE)window.THREE=ns.THREE;
-  if(C){window.MINDAR=window.MINDAR||{};window.MINDAR.IMAGE=window.MINDAR.IMAGE||{};window.MINDAR.IMAGE.MindARThree=C;
-   if(ns.THREE)window.MINDAR.IMAGE.THREE=ns.THREE;log('успех: MindAR найден как модуль');return true;}
-  log('модуль загружен, экспорт MindARThree не найден. Ключи: '+Object.keys(ns||{}).slice(0,12).join(', '));
- }catch(e){log('модуль: '+e.message);}
  return false;
 }
 async function ensureThree(){
@@ -401,7 +394,7 @@ async function ensureThree(){
   try{await tagLoad(abs(THREE_LOCAL[i]),20000);if(getThree()){log('THREE из '+THREE_LOCAL[i]);return true;}}catch(e){log('THREE '+THREE_LOCAL[i]+': '+e.message);}
  }
  for(var j=0;j<THREE_MOD.length;j++){
-  try{var ns=await import(abs(THREE_MOD[j]));if(ns&&ns.Scene){window.THREE=ns;log('THREE модуль '+THREE_MOD[j]);return true;}}catch(e){log('THREE модуль '+THREE_MOD[j]+': '+e.message);}
+  try{var ns=await import(abs(THREE_MOD[j]));if(ns&&ns.Scene){window.THREE=ns;log('THREE модуль '+THREE_MOD[j]);return true;}}catch(e){log('THREE модуль: '+e.message);}
  }
  for(var k=0;k<THREE_CDN.length;k++){
   try{await tagLoad(THREE_CDN[k],15000);if(getThree()){log('THREE из CDN');return true;}}catch(e){log('THREE CDN: '+e.message);}
@@ -412,7 +405,7 @@ async function loadEngine(force){
  if(normalize()&&getThree())return true;
  if(!force){
   var c=await idbGet('engine');
-  if(c&&c.length>50000&&!looksHTML(c)){
+  if(c&&c.length>50000&&!looksHTML(c)&&!looksESM(c)){
    log('пробую кэш браузера, '+mb(c.length));
    try{await blobLoad(c);normalize();}catch(e){log('кэш: '+e.message);}
    if(normalize()&&await ensureThree()){check('engine','Движок MindAR','ok','кэш браузера');dlHide();return true;}
@@ -427,7 +420,7 @@ async function loadEngine(force){
   try{txt=await grab(LOCAL[i],'Файл репозитория');}catch(e){log('не получено: '+e.message);continue;}
   log('получено '+mb(txt.length)+', начало: '+txt.slice(0,90).replace(/\s+/g,' '));
   if(looksHTML(txt)){log('это HTML-страница, а не скрипт');continue;}
-  if(txt.length<50000){log('файл слишком мал, ожидался примерно 1 МБ');continue;}
+  if(txt.length<50000){log('файл слишком мал');continue;}
   dlHide();
   var ok=await tryExecute(LOCAL[i],txt);
   if(!ok)continue;
@@ -446,6 +439,29 @@ async function loadEngine(force){
  }
  check('engine','Движок MindAR','bad','см. журнал');
  return false;
+}
+
+function attachOrient(){
+ if(orientAttached||!THREE)return;orientAttached=true;
+ var q=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(0.5),0,0,Math.sqrt(0.5));
+ var e=new THREE.Euler(),zv=new THREE.Vector3(0,0,1),tmp=new THREE.Quaternion(),tv=new THREE.Vector3();
+ var handler=function(ev){
+  if(ev.alpha==null||ev.beta==null||ev.gamma==null)return;
+  e.set(ev.beta*Math.PI/180,ev.alpha*Math.PI/180,-ev.gamma*Math.PI/180,'YXZ');
+  q.setFromEuler(e);q.multiply(q1);
+  var so=(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
+  if(so)q.multiply(tmp.setFromAxisAngle(zv,-so*Math.PI/180));
+  q.invert();
+  tv.set(0,1,0).applyQuaternion(q);
+  worldUp.x=tv.x;worldUp.y=tv.y;worldUp.z=tv.z;
+ };
+ window.addEventListener('deviceorientation',handler);
+ log('датчики ориентации подключены');
+}
+function requestOrient(){
+ if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){
+  DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')attachOrient();}).catch(function(){});
+ }else attachOrient();
 }
 
 function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?0.75:r,wireframe:P.wire});}
@@ -501,6 +517,32 @@ function applyLight(l){if(l)l.userData.all.forEach(function(o,i){o.intensity=l.u
 function applyWire(root){root.traverse(function(o){if(o.isMesh&&o.material&&'wireframe' in o.material)o.material.wireframe=P.wire;});}
 function applyScale(en){var k=en.base*en.u*P.scale;en.model.scale.set(k,k,k);}
 function setAuto(v){P.auto=v;var b=$('t-auto');if(b){b.dataset.on=v?'1':'0';b.textContent=v?'Вкл':'Выкл';}}
+
+var _up,_zv,_xv,_yv,_m4,_q1,_q2;
+function uprightQuat(entry){
+ if(!_up){_up=new THREE.Vector3();_zv=new THREE.Vector3();_xv=new THREE.Vector3();_yv=new THREE.Vector3();
+  _m4=new THREE.Matrix4();_q1=new THREE.Quaternion();_q2=new THREE.Quaternion();}
+ _up.set(worldUp.x,worldUp.y,worldUp.z);
+ if(_up.lengthSq()<1e-6)_up.set(0,1,0);
+ _up.normalize();
+ var ag=entry.anchorGroup;
+ _zv.copy(ag.position).multiplyScalar(-1);
+ if(_zv.lengthSq()<1e-6)_zv.set(0,0,1);
+ _zv.normalize();
+ _zv.addScaledVector(_up,-_zv.dot(_up));
+ if(_zv.lengthSq()<1e-4){
+  _zv.set(0,0,1).applyQuaternion(ag.quaternion);
+  _zv.addScaledVector(_up,-_zv.dot(_up));
+ }
+ if(_zv.lengthSq()<1e-6)return null;
+ _zv.normalize();
+ _xv.crossVectors(_up,_zv).normalize();
+ _yv.copy(_up);
+ _m4.makeBasis(_xv,_yv,_zv);
+ _q1.setFromRotationMatrix(_m4);
+ _q2.copy(ag.quaternion).invert().multiply(_q1);
+ return _q2;
+}
 
 var TOOLS_AR=[
  {k:'scale',t:'range',min:0.5,max:2,step:0.02,label:'Масштаб'},
@@ -570,7 +612,7 @@ function syncTools(){
 function resetParams(){
  P.scale=1;P.spin=0.35;P.steam=40;P.light=1;P.auto=true;P.hold=300;P.sens='soft';P.dist=2.6;P.wire=false;P.grid=false;
  T3.tdist=2.6;T3.taz=0.7;T3.tpol=1.02;T3.spin=0;
- entries.forEach(function(e){e.u=1;applyWire(e.model);});
+ entries.forEach(function(e){e.u=1;e.spin=0;applyWire(e.model);});
  if(T3.model)applyWire(T3.model);if(T3.grid)T3.grid.visible=false;
  syncTools();toast('Параметры сброшены');
 }
@@ -608,7 +650,7 @@ function bindPointer(el,get){
    else if(n===2){var d=dist();if(lastD>1){P.dist=Math.min(5,Math.max(1.4,P.dist*(lastD/d)));T3.tdist=P.dist;syncTools();}lastD=d;}
    return;}
   var en=get();if(!en)return;
-  if(n===1&&lastX!==null){en.model.rotation.y+=(e.clientX-lastX)*0.012;lastX=e.clientX;setAuto(false);}
+  if(n===1&&lastX!==null){en.spin=(en.spin||0)+(e.clientX-lastX)*0.012;lastX=e.clientX;setAuto(false);}
   else if(n===2){var d2=dist();if(lastD>1){en.u=Math.min(2,Math.max(0.5,en.u*(d2/lastD)));applyScale(en);}lastD=d2;}});
  function up(e){delete ptr[e.pointerId];var k=keys();lastX=k.length===1?ptr[k[0]].x:null;lastD=0;}
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);
@@ -624,7 +666,7 @@ function stopAR(){
 }
 async function startAR(){
  $('go').disabled=true;$('go').textContent='Запуск камеры…';status('');
- stopTest();
+ stopTest();requestOrient();
  try{
   THREE=getThree();if(!THREE)throw new Error('Графическая библиотека не загружена');
   $('home').classList.add('hide');$('marks').classList.add('hide');
@@ -641,11 +683,13 @@ async function startAR(){
   entries=[];
   DISHES.forEach(function(d,i){
    var anchor=mindar.addAnchor(i);
-   var pivot=new THREE.Group();pivot.rotation.x=Math.PI/2;pivot.visible=false;
-   var model=dishModel(d.type);var base=d.d/MARKER_M;model.scale.set(base,base,base);
-   var st=makeSteam();model.add(st.obj);pivot.add(model);
-   var lights=makeLights();anchor.group.add(pivot);anchor.group.add(lights);
-   entries.push({pivot:pivot,model:model,steam:st.update,lights:lights,base:base,u:1});
+   var model=dishModel(d.type);
+   var base=d.d/MARKER_M;model.scale.set(base,base,base);
+   model.visible=false;
+   var st=makeSteam();model.add(st.obj);
+   anchor.group.add(model);
+   var lights=makeLights();anchor.group.add(lights);
+   entries.push({anchorGroup:anchor.group,model:model,steam:st.update,lights:lights,base:base,u:1,spin:0});
    anchor.onTargetFound=function(){markFound(i);};
    anchor.onTargetLost=function(){markLost(i);};});
   await Promise.race([mindar.start(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('Камера не ответила за 25 секунд'));},25000);})]);
@@ -676,8 +720,14 @@ function tick(){
   }else lostAt=0;
  }else if(shown>=0){if(now-lostAt>500)release();else setHint('Цель потеряна, удерживаю блюдо','warn');}
  for(var i=0;i<entries.length;i++){
-  var e=entries[i],vis=(i===shown);e.pivot.visible=vis;if(!vis)continue;
-  if(P.auto)e.model.rotation.y+=P.spin*dt;
+  var e=entries[i],vis=(i===shown);e.model.visible=vis;if(!vis)continue;
+  if(P.auto)e.spin=(e.spin||0)+P.spin*dt;
+  var q=uprightQuat(e);
+  if(q){
+   _q1.copy(q);
+   _q2.setFromAxisAngle(_yv.set(0,1,0),e.spin||0);
+   e.model.quaternion.copy(_q1).multiply(_q2);
+  }
   applyScale(e);applyLight(e.lights);e.steam(dt);}
  renderer.render(scene,camera);
  if(P.diag){var v=$('ar').querySelector('video');
@@ -872,7 +922,7 @@ $('file').onchange=function(e){
  var r=new FileReader();
  r.onload=async function(){
   var txt=String(r.result);
-  if(txt.length<50000||looksHTML(txt)){status('Это не файл движка. Нужен mindar-image-three.prod.js','bad');return;}
+  if(txt.length<50000||looksHTML(txt)||looksESM(txt)){status('Это не самодостаточный файл движка','bad');return;}
   var ok=false;
   try{await blobLoad(txt);ok=normalize();}catch(err){log('ручной blob: '+err.message);}
   if(ok&&await ensureThree()){
@@ -914,6 +964,7 @@ async function boot(force){
   catch(e){check('tgt','Маркеры','bad','не найден');}
  }
  var eng=await loadEngine(force);
+ if(eng)attachOrient();
  dlHide();$('go').disabled=false;
  if(secure&&cam&&eng){
   $('go').textContent='Открыть камеру';$('go').onclick=startAR;
