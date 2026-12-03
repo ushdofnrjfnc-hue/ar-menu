@@ -1,54 +1,419 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#111111">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="manifest" href="./manifest.json">
-  <title>AR-меню: оживающее меню ресторана</title>
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14100e">
+<title>AR-меню</title>
+<style>
+:root{--coal:#14100e;--surf:#221b17;--line:#3d3129;--text:#f7efe6;--mut:#a8998a;--ember:#ff8a3d;--gold:#ffd166;--lime:#b6f24a;--bad:#ff4d8d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--coal);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.hide{display:none!important}
+button{font-family:inherit;cursor:pointer}
+#ar{position:fixed;inset:0;background:#000}
+#ui{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#top{padding:calc(env(safe-area-inset-top) + 10px) 12px 0}
+#cartbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(20,16,14,.85);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:14px;backdrop-filter:blur(10px)}
+#clear{padding:6px 12px;font-size:12px;color:var(--text);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:9px}
+#hint{margin:10px auto 0;width:fit-content;max-width:94%;text-align:center;font-size:14px;background:rgba(20,16,14,.85);border:1px solid var(--line);border-radius:20px;padding:8px 15px;backdrop-filter:blur(10px)}
+#card{pointer-events:auto;margin:0 12px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(180deg,rgba(42,34,29,.96),rgba(20,16,14,.97));border:1px solid var(--line);border-top:2px solid var(--ember);border-radius:18px;padding:14px 16px;backdrop-filter:blur(14px)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px}
+#dprice{color:var(--ember);white-space:nowrap}
+#ddesc{font-size:13px;color:#cdc2b6;margin-top:7px;line-height:1.4}
+#dmeta{font-size:12px;color:var(--mut);margin-top:5px}
+#add{width:100%;margin-top:12px;padding:14px;font-size:16px;font-weight:800;color:#1a1108;background:linear-gradient(100deg,var(--ember),var(--gold));border:none;border-radius:13px}
+#add:active{filter:brightness(.9)}
+#start,#err,#menu{position:fixed;inset:0;z-index:30;overflow-y:auto;background:radial-gradient(90% 60% at 20% 0%,#3a2418 0%,var(--coal) 55%),radial-gradient(70% 50% at 90% 100%,#3d1230 0%,transparent 60%);padding:30px 22px}
+#start::-webkit-scrollbar,#err::-webkit-scrollbar,#menu::-webkit-scrollbar{width:8px}
+#start::-webkit-scrollbar-track,#err::-webkit-scrollbar-track,#menu::-webkit-scrollbar-track{background:var(--surf)}
+#start::-webkit-scrollbar-thumb,#err::-webkit-scrollbar-thumb,#menu::-webkit-scrollbar-thumb{background:var(--ember);border-radius:4px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:clamp(36px,11vw,54px);margin:10px 0 8px;letter-spacing:-.04em;font-weight:900}
+h1 span{color:var(--ember)}
+h2{font-size:23px;margin:0 0 10px}
+p{font-size:15px;color:#cdc2b6;line-height:1.5}
+.badge{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+#go,#retry{width:100%;padding:15px;font-size:17px;font-weight:800;color:#1a1108;background:linear-gradient(100deg,var(--ember),var(--gold));border:none;border-radius:13px;margin-top:8px}
+#go[disabled]{opacity:.55;filter:grayscale(.5)}
+#plain,#back{width:100%;padding:13px;font-size:15px;font-weight:700;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:13px;margin-top:10px}
+#status{margin-top:12px;font-size:13px;color:var(--gold);min-height:18px}
+#checks{list-style:none;margin:16px 0 0;padding:12px 14px;background:rgba(34,27,23,.85);border:1px solid var(--line);border-radius:16px}
+#checks li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-left:3px solid var(--mut);padding-left:10px;margin:4px 0}
+#checks li.ok{border-color:var(--lime)}
+#checks li.ok span{color:var(--lime)}
+#checks li.bad{border-color:var(--bad)}
+#checks li.bad span{color:var(--bad)}
+#checks span{font-size:11px;text-align:right}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.item h3{margin:0 0 4px;font-size:16px}
+.item small{color:var(--mut);font-size:12px;display:block;line-height:1.4}
+.item button{flex:0 0 auto;padding:9px 13px;font-size:12px;color:#1a1108;background:var(--ember);border:none;border-radius:9px;font-weight:700}
+#total{font-size:18px;font-weight:800;color:var(--ember);margin:12px 0}
+.fine{font-size:11px;color:var(--mut);margin-top:16px}
+</style>
 </head>
 <body>
 
-  <div id="ar-container"></div>
+<div id="ar" class="hide"></div>
 
-  <div id="ui-layer">
-    <div id="top-block">
-      <div id="cart-bar">
-        <span id="cart-text">Корзина: 0 поз. • 0 руб.</span>
-        <button id="cart-clear" class="btn-small">Очистить</button>
-      </div>
-      <div id="hint">Наведите камеру на фото блюда</div>
-    </div>
-
-    <div id="card" class="hidden">
-      <div class="card-head">
-        <span id="dish-name">Название</span>
-        <span id="dish-price">0 руб.</span>
-      </div>
-      <div id="dish-desc">Состав</div>
-      <div id="dish-meta">0 г • 0 ккал</div>
-      <button id="add-btn" class="btn-main">В корзину</button>
-    </div>
+<div id="ui" class="hide">
+  <div id="top">
+    <div id="cartbar"><span id="carttext">Корзина: 0 поз. • 0 руб.</span><button id="clear">Очистить</button></div>
+    <div id="hint">Наведите камеру на фото блюда</div>
   </div>
-
-  <div id="start-screen">
-    <h1>AR-меню</h1>
-    <p>Наведите камеру на фотографию блюда в меню, и оно появится в объеме прямо на столе.</p>
-    <button id="start-btn" class="btn-main">Открыть камеру</button>
-    <p class="small">Требуется доступ к камере. Изображение обрабатывается на устройстве и не передается на сервер.</p>
+  <div id="card" class="hide">
+    <div class="row"><b id="dname"></b><b id="dprice"></b></div>
+    <div id="ddesc"></div>
+    <div id="dmeta"></div>
+    <button id="add">В корзину</button>
   </div>
+</div>
 
-  <div id="error-screen" class="hidden">
-    <h1>Камера недоступна</h1>
-    <p id="error-text">Причина ошибки</p>
-    <p class="small">Откройте страницу по ссылке https в браузере Chrome на Android или Safari на iOS и разрешите доступ к камере.</p>
+<div id="start">
+  <div class="wrap">
+    <div class="badge">РТУ МИРЭА • WebAR • курсовая работа</div>
+    <h1>AR-меню<span>.</span></h1>
+    <p>Наведите камеру на фотографию блюда в меню, и оно появится в объеме прямо на столе. Установка приложения не требуется.</p>
+    <button id="go" disabled>Загрузка...</button>
+    <div id="status">Проверка файлов...</div>
+    <ul id="checks"></ul>
+    <p class="fine">Изображение с камеры обрабатывается на устройстве и не передается на сервер.</p>
   </div>
+</div>
 
-  <div id="fps" class="hidden">FPS: 0</div>
+<div id="err" class="hide">
+  <div class="wrap">
+    <h2>Не удалось запустить</h2>
+    <p id="errtext"></p>
+    <button id="retry">Проверить снова</button>
+    <button id="plain">Открыть меню без AR</button>
+  </div>
+</div>
 
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"></script>
-  <script type="module" src="./js/main.js"></script>
+<div id="menu" class="hide">
+  <div class="wrap">
+    <h2>Меню заведения</h2>
+    <p>Режим без дополненной реальности. Карточки и корзина работают.</p>
+    <div id="list"></div>
+    <div id="total">Итого: 0 руб.</div>
+    <button id="back">Назад</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MARKER_W = 0.10;
+  var DISHES = [
+    { i:0, type:'burger', name:'Бургер Классический', desc:'Говяжья котлета, чеддер, романо, фирменный соус, бриошь', w:320, kcal:640, price:450, d:0.26 },
+    { i:1, type:'pasta',  name:'Паста Карбонара',     desc:'Спагетти, бекон, пармезан, сливочный соус, черный перец',   w:280, kcal:580, price:520, d:0.24 },
+    { i:2, type:'salad',  name:'Салат Цезарь',        desc:'Куриное филе, романо, пармезан, гренки, соус цезарь',       w:220, kcal:310, price:390, d:0.22 }
+  ];
+  var SOURCES = [
+    './mindar-image-three.prod.js',
+    'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
+    'https://fastly.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
+    'https://unpkg.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js'
+  ];
+  var cart = {}, entries = [], active = -1, hintTimer = null;
+
+  function loadCart() {
+    try {
+      var a = JSON.parse(localStorage.getItem('armenu-cart') || '[]');
+      a.forEach(function (q, i) { if (q > 0 && DISHES[i]) cart[i] = q; });
+    } catch (e) {}
+  }
+  function saveCart() {
+    try {
+      localStorage.setItem('armenu-cart', JSON.stringify(DISHES.map(function (d, i) { return cart[i] || 0; })));
+    } catch (e) {}
+  }
+  function totals() {
+    var n = 0, t = 0;
+    DISHES.forEach(function (d, i) { var q = cart[i] || 0; n += q; t += q * d.price; });
+    return { n: n, t: t };
+  }
+  function renderCart() {
+    var s = totals();
+    $('carttext').textContent = 'Корзина: ' + s.n + ' поз. • ' + s.t + ' руб.';
+    $('total').textContent = 'Итого: ' + s.t + ' руб.';
+  }
+  function hint(text) { clearTimeout(hintTimer); $('hint').textContent = text; $('hint').classList.remove('hide'); }
+  function hideHint() { $('hint').classList.add('hide'); }
+  function showCard(d) {
+    $('dname').textContent = d.name;
+    $('dprice').textContent = d.price + ' руб.';
+    $('ddesc').textContent = d.desc;
+    $('dmeta').textContent = d.w + ' г • ' + d.kcal + ' ккал';
+    $('card').classList.remove('hide');
+  }
+  function check(label, ok, text) {
+    var li = document.createElement('li');
+    li.className = ok ? 'ok' : 'bad';
+    li.innerHTML = '<b>' + label + '</b><span>' + text + '</span>';
+    $('checks').appendChild(li);
+  }
+  function fail(text) {
+    $('errtext').textContent = text;
+    $('err').classList.remove('hide');
+    $('start').classList.add('hide');
+    $('ui').classList.add('hide');
+    $('go').disabled = false;
+    $('go').textContent = 'Открыть камеру';
+  }
+
+  function loadScript(url, ms) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'), done = false;
+      var t = setTimeout(function () { if (done) return; done = true; s.remove(); rej(new Error('timeout')); }, ms);
+      s.onload = function () { if (done) return; done = true; clearTimeout(t); res(); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(t); s.remove(); rej(new Error('404')); };
+      s.src = url;
+      document.head.appendChild(s);
+    });
+  }
+  function engineOK() {
+    return !!(window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.MindARThree && window.MINDAR.IMAGE.THREE);
+  }
+  async function loadEngine() {
+    if (engineOK()) return true;
+    for (var i = 0; i < SOURCES.length; i++) {
+      $('status').textContent = 'Загрузка движка, источник ' + (i + 1) + ' из ' + SOURCES.length + '...';
+      try { await loadScript(SOURCES[i], 15000); if (engineOK()) return true; } catch (e) {}
+    }
+    return false;
+  }
+
+  function mat(T, c) { return new T.MeshStandardMaterial({ color: c, roughness: 0.75 }); }
+  function cyl(T, r, h, y, c) { var m = new T.Mesh(new T.CylinderGeometry(r, r, h, 32), mat(T, c)); m.position.y = y; return m; }
+  function sph(T, r, y, c, f) { var m = new T.Mesh(new T.SphereGeometry(r, 24, 18), mat(T, c)); m.position.y = y; m.scale.y = f || 1; return m; }
+  function box(T, s, h, y, c, x, z) { var m = new T.Mesh(new T.BoxGeometry(s, h, s), mat(T, c)); m.position.set(x || 0, y, z || 0); return m; }
+
+  function dishModel(T, type) {
+    var g = new T.Group();
+    g.add(cyl(T, 0.50, 0.025, 0.012, 0xf2f2f2));
+    g.add(cyl(T, 0.44, 0.012, 0.030, 0xffffff));
+    if (type === 'pasta') {
+      g.add(sph(T, 0.33, 0.075, 0xf0dca0, 0.45));
+      g.add(sph(T, 0.24, 0.120, 0xe8cf90, 0.40));
+      for (var i = 0; i < 5; i++) { var a = i / 5 * 6.283; g.add(box(T, 0.09, 0.03, 0.150, 0xb04a3a, Math.cos(a) * 0.18, Math.sin(a) * 0.18)); }
+      g.add(sph(T, 0.07, 0.175, 0xfdf6e0, 0.5));
+    } else if (type === 'salad') {
+      g.add(sph(T, 0.34, 0.070, 0x5fa546, 0.45));
+      g.add(sph(T, 0.26, 0.110, 0x74bd58, 0.45));
+      for (var j = 0; j < 4; j++) { var b = j / 4 * 6.283; g.add(box(T, 0.11, 0.05, 0.150, 0xe0c9a0, Math.cos(b) * 0.16, Math.sin(b) * 0.16)); }
+      g.add(sph(T, 0.06, 0.170, 0xc0392b, 0.9));
+    } else {
+      g.add(cyl(T, 0.34, 0.070, 0.070, 0xd6a05a));
+      g.add(cyl(T, 0.35, 0.060, 0.135, 0x5f3c28));
+      g.add(box(T, 0.62, 0.018, 0.175, 0xf0c33c));
+      g.add(cyl(T, 0.37, 0.028, 0.198, 0x5fa546));
+      g.add(sph(T, 0.34, 0.250, 0xd6a05a, 0.55));
+    }
+    return g;
+  }
+
+  function makeSteam(T) {
+    var N = 40, pos = new Float32Array(N * 3), sp = new Float32Array(N);
+    function reset(i, rnd) {
+      var a = Math.random() * 6.283, r = Math.random() * 0.16;
+      pos[i * 3] = Math.cos(a) * r;
+      pos[i * 3 + 1] = rnd ? Math.random() * 0.7 : 0;
+      pos[i * 3 + 2] = Math.sin(a) * r;
+      sp[i] = 0.12 + Math.random() * 0.14;
+    }
+    for (var i = 0; i < N; i++) reset(i, true);
+    var g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    var m = new T.PointsMaterial({ size: 0.11, map: new T.CanvasTexture(c), transparent: true, opacity: 0.3, depthWrite: false });
+    var p = new T.Points(g, m); p.position.y = 0.15; p.frustumCulled = false;
+    return { obj: p, update: function (dt) {
+      for (var k = 0; k < N; k++) { pos[k * 3 + 1] += sp[k] * dt; if (pos[k * 3 + 1] > 0.75) reset(k, false); }
+      g.attributes.position.needsUpdate = true;
+    } };
+  }
+
+  function lights(T) {
+    var g = new T.Group();
+    g.add(new T.HemisphereLight(0xfff0e0, 0x40342c, 0.9));
+    var k = new T.DirectionalLight(0xffffff, 1.25); k.position.set(0.8, 1.6, 1.0); g.add(k);
+    var f = new T.DirectionalLight(0xffd0a0, 0.4); f.position.set(-1.0, 0.8, -0.8); g.add(f);
+    return g;
+  }
+
+  function bindGestures() {
+    var el = $('ar'), pts = {}, lastX = null, lastD = 0;
+    function keys() { return Object.keys(pts); }
+    function dist() { var k = keys(); if (k.length < 2) return 0; var a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+    el.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var n = keys().length;
+      if (n === 1) lastX = e.clientX;
+      if (n === 2) lastD = dist();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var en = entries[active]; if (!en) return;
+      var n = keys().length;
+      if (n === 1 && lastX !== null) { en.auto = false; en.model.rotation.y += (e.clientX - lastX) * 0.01; lastX = e.clientX; }
+      else if (n === 2) { var d = dist(); if (lastD > 1) { en.u = Math.min(2, Math.max(0.5, en.u * (d / lastD))); en.model.scale.setScalar(en.base * en.u); } lastD = d; }
+    });
+    function up(e) { delete pts[e.pointerId]; var k = keys(); lastX = k.length === 1 ? pts[k[0]].x : null; lastD = 0; }
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', function (e) {
+      var en = entries[active]; if (!en) return;
+      en.u = Math.min(2, Math.max(0.5, en.u * (e.deltaY < 0 ? 1.06 : 0.94)));
+      en.model.scale.setScalar(en.base * en.u);
+    }, { passive: true });
+  }
+
+  async function startAR() {
+    $('go').disabled = true;
+    $('go').textContent = 'Запуск камеры...';
+    try {
+      var M = window.MINDAR.IMAGE, T = M.THREE;
+      $('start').classList.add('hide');
+      $('err').classList.add('hide');
+      $('ar').classList.remove('hide');
+      $('ui').classList.remove('hide');
+      hint('Запуск камеры...');
+
+      var mindar = new M.MindARThree({
+        container: $('ar'),
+        imageTargetSrc: './targets.mind',
+        uiLoading: 'no', uiScanning: 'no', uiError: 'no',
+        filterMinCF: 0.0001, filterBeta: 0.01,
+        warmupTolerance: 3, missTolerance: 8
+      });
+      var renderer = mindar.renderer, scene = mindar.scene, camera = mindar.camera;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      DISHES.forEach(function (d, i) {
+        var a = mindar.addAnchor(d.i);
+        var pivot = new T.Group();
+        pivot.rotation.x = Math.PI / 2;
+        pivot.visible = false;
+        var model = dishModel(T, d.type);
+        var base = d.d / MARKER_W;
+        model.scale.setScalar(base);
+        var st = makeSteam(T);
+        model.add(st.obj);
+        pivot.add(model);
+        a.group.add(pivot);
+        a.group.add(lights(T));
+        entries.push({ d: d, pivot: pivot, model: model, base: base, u: 1, auto: true, steam: st.update });
+        a.onTargetFound = function () {
+          pivot.visible = true; active = i; showCard(d);
+          hint('Распознано: ' + d.name);
+          clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 1500);
+        };
+        a.onTargetLost = function () {
+          pivot.visible = false;
+          if (active === i) { active = -1; $('card').classList.add('hide'); hint('Маркер потерян. Наведите камеру на фото блюда'); }
+        };
+      });
+
+      await Promise.race([
+        mindar.start(),
+        new Promise(function (_, rej) { setTimeout(function () { rej(new Error('Камера не ответила за 25 секунд')); }, 25000); })
+      ]);
+
+      var clock = new T.Clock();
+      renderer.setAnimationLoop(function () {
+        var dt = Math.min(clock.getDelta(), 0.05);
+        entries.forEach(function (e) {
+          if (!e.pivot.visible) return;
+          if (e.auto) e.model.rotation.y += 0.35 * dt;
+          e.steam(dt);
+        });
+        renderer.render(scene, camera);
+      });
+      bindGestures();
+      hint('Наведите камеру на фото блюда в меню');
+    } catch (error) {
+      var name = error && error.name ? error.name : '';
+      var text = error && error.message ? error.message : 'Неизвестная ошибка';
+      if (name === 'NotAllowedError' || /denied|permission/i.test(text)) {
+        text = 'Доступ к камере запрещен. Нажмите на замок слева от адреса, откройте разрешения, включите камеру и нажмите «Проверить снова».';
+      } else if (name === 'NotFoundError') {
+        text = 'Камера не найдена. Откройте меню без AR.';
+      } else if (name === 'NotReadableError') {
+        text = 'Камера занята другим приложением. Закройте его и повторите.';
+      }
+      fail(text);
+    }
+  }
+
+  function openPlain() {
+    var list = $('list');
+    list.innerHTML = '';
+    DISHES.forEach(function (d, i) {
+      var item = document.createElement('div');
+      item.className = 'item';
+      item.innerHTML = '<div><h3>' + d.name + '</h3><small>' + d.desc + '</small><small>' + d.w + ' г • ' + d.kcal + ' ккал • ' + d.price + ' руб.</small></div>';
+      var b = document.createElement('button');
+      b.textContent = 'В корзину';
+      b.onclick = function () { cart[i] = (cart[i] || 0) + 1; saveCart(); renderCart(); };
+      item.appendChild(b);
+      list.appendChild(item);
+    });
+    renderCart();
+    $('start').classList.add('hide');
+    $('err').classList.add('hide');
+    $('menu').classList.remove('hide');
+  }
+
+  $('add').onclick = function () {
+    if (active < 0) { hint('Сначала наведите камеру на блюдо'); return; }
+    cart[active] = (cart[active] || 0) + 1;
+    saveCart(); renderCart();
+    hint('Добавлено: ' + DISHES[active].name);
+    clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 1400);
+  };
+  $('clear').onclick = function () { cart = {}; saveCart(); renderCart(); hint('Корзина очищена'); clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 1400); };
+  $('retry').onclick = function () { location.reload(); };
+  $('plain').onclick = openPlain;
+  $('back').onclick = function () { $('menu').classList.add('hide'); $('start').classList.remove('hide'); };
+
+  loadCart();
+  renderCart();
+
+  (async function boot() {
+    var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    check('Защищенное соединение', secure, secure ? 'https' : 'нужен https');
+    var cam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    check('Доступ к камере', cam, cam ? 'поддерживается' : 'нет API');
+    var targetsOK = false;
+    try {
+      var r = await fetch('./targets.mind', { cache: 'no-store' });
+      targetsOK = r.ok;
+      var size = r.ok ? Math.round((await r.arrayBuffer()).byteLength / 1024) + ' КБ' : 'HTTP ' + r.status;
+      check('Файл targets.mind', r.ok, size);
+    } catch (e) { check('Файл targets.mind', false, 'не найден'); }
+    var eng = await loadEngine();
+    check('Движок MindAR', eng, eng ? 'загружен' : 'недоступен');
+
+    var go = $('go');
+    go.disabled = false;
+    if (secure && cam && targetsOK && eng) {
+      go.textContent = 'Открыть камеру';
+      $('status').textContent = 'Все проверки пройдены. Нажмите кнопку.';
+      go.onclick = startAR;
+    } else {
+      go.textContent = 'Открыть меню без AR';
+      $('status').textContent = 'Часть проверок не пройдена, причина указана в списке.';
+      go.onclick = openPlain;
+    }
+  })();
+})();
+</script>
 </body>
 </html>
