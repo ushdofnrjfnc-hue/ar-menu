@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.json">
+  <title>AR-меню: оживающее меню ресторана</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div id="ar-container"></div>
+
+  <div id="ui-layer">
+    <div id="top-block">
+      <div id="cart-bar">
+        <span id="cart-text">Корзина: 0 поз. • 0 руб.</span>
+        <button id="cart-clear" class="btn-small">Очистить</button>
+      </div>
+      <div id="hint">Наведите камеру на фото блюда</div>
+    </div>
+
+    <div id="card" class="hidden">
+      <div class="card-head">
+        <span id="dish-name">Название</span>
+        <span id="dish-price">0 руб.</span>
+      </div>
+      <div id="dish-desc">Состав</div>
+      <div id="dish-meta">0 г • 0 ккал</div>
+      <button id="add-btn" class="btn-main">В корзину</button>
+    </div>
+  </div>
+
+  <div id="start-screen">
+    <h1>AR-меню</h1>
+    <p>Наведите камеру на фотографию блюда в меню, и оно появится в объеме прямо на столе.</p>
+    <button id="start-btn" class="btn-main">Открыть камеру</button>
+    <p class="small">Требуется доступ к камере. Изображение обрабатывается на устройстве и не передается на сервер.</p>
+  </div>
+
+  <div id="error-screen" class="hidden">
+    <h1>Камера недоступна</h1>
+    <p id="error-text">Причина ошибки</p>
+    <p class="small">Откройте страницу по ссылке https в браузере Chrome на Android или Safari на iOS и разрешите доступ к камере.</p>
+  </div>
+
+  <div id="fps" class="hidden">FPS: 0</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
