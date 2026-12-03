@@ -18,7 +18,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .hide{display:none!important}
 button,select{font-family:inherit;color:inherit;cursor:pointer}
 button{border:none}
-a{color:var(--cyan)}
 ::-webkit-scrollbar{width:10px;height:9px}
 ::-webkit-scrollbar-track{background:var(--bg2);border-radius:6px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--amber),var(--ember));border-radius:6px;border:2px solid var(--bg2)}
@@ -89,12 +88,12 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
 
 .screen{position:fixed;inset:0;z-index:30;overflow-y:auto;
   background:radial-gradient(78% 52% at 50% 0%,#2c1d12 0%,transparent 60%),radial-gradient(60% 40% at 90% 100%,#2c1030 0%,transparent 62%),var(--bg)}
-.inner{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 56px) 20px calc(env(safe-area-inset-bottom) + 28px)}
-#home .inner{text-align:center;padding-top:calc(env(safe-area-inset-top) + 9vh)}
-h1{font-size:clamp(36px,11vw,52px);margin:0 0 10px;font-weight:900;letter-spacing:-.045em;line-height:.95}
+.inner{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 50px) 20px calc(env(safe-area-inset-bottom) + 28px)}
+#home .inner{text-align:center;padding-top:calc(env(safe-area-inset-top) + 7vh)}
+h1{font-size:clamp(34px,10vw,50px);margin:0 0 10px;font-weight:900;letter-spacing:-.045em;line-height:.95}
 h1 i{font-style:normal;color:var(--amber)}
 h2{font-size:20px;margin:0 0 8px}
-.lead{font-size:14px;color:var(--dim);line-height:1.55;margin:0 0 20px}
+.lead{font-size:14px;color:var(--dim);line-height:1.55;margin:0 0 18px}
 .big{width:100%;padding:15px;font-size:16px;font-weight:800;color:#1c1207;
   background:linear-gradient(100deg,var(--ember),var(--amber) 45%,var(--gold));border-radius:14px;transition:.15s}
 .big:active{filter:brightness(.93)}
@@ -103,20 +102,26 @@ h2{font-size:20px;margin:0 0 8px}
 .ghost:active{background:var(--surf)}
 .row2{display:flex;gap:9px}
 .row3{display:flex;gap:8px;flex-wrap:wrap}
-.row3 .mini{flex:1;min-width:104px;margin-top:9px;padding:9px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:11px}
-#status{margin-top:13px;font-size:12.5px;color:var(--gold);min-height:17px;line-height:1.45}
+.row3 .mini{flex:1;min-width:100px;margin-top:9px;padding:9px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:11px}
+#status{margin-top:12px;font-size:12.5px;color:var(--gold);min-height:17px;line-height:1.45}
 #status.bad{color:var(--rose)}#status.ok{color:var(--lime)}
 #dl{margin-top:10px}
 #dlbar{height:6px;border-radius:3px;background:var(--surf2);overflow:hidden}
 #dlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));transition:width .15s}
 #dltxt{font-size:11px;color:var(--mut);margin-top:5px}
-#checks{list-style:none;margin:14px 0 0;padding:11px 13px;background:rgba(34,26,21,.72);border:1px solid var(--line);border-radius:15px;text-align:left}
+#checks{list-style:none;margin:13px 0 0;padding:11px 13px;background:rgba(34,26,21,.72);border:1px solid var(--line);border-radius:15px;text-align:left}
 #checks li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0 5px 10px;margin:3px 0;border-left:3px solid var(--mut)}
 #checks li.ok{border-color:var(--lime)}#checks li.ok span{color:var(--lime)}
 #checks li.bad{border-color:var(--rose)}#checks li.bad span{color:var(--rose)}
 #checks li.wait{border-color:var(--gold)}#checks li.wait span{color:var(--gold)}
 #checks span{font-size:11px;text-align:right;max-width:56%;word-break:break-word}
-.note{font-size:11.5px;color:var(--mut);margin-top:15px;line-height:1.5}
+#logbox{margin-top:12px;text-align:left;background:#0b0f11;border:1px solid #1d3a45;border-radius:14px;padding:10px 12px}
+#logbox summary{font-size:12px;color:var(--cyan);cursor:pointer;font-weight:700}
+#log{margin:9px 0 0;max-height:190px;overflow:auto;font-size:10.5px;line-height:1.5;color:#9fd8e6;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace}
+#log::-webkit-scrollbar{width:8px}
+#log::-webkit-scrollbar-track{background:#0f1518;border-radius:4px}
+#log::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),#2b7f96);border-radius:4px}
+.note{font-size:11.5px;color:var(--mut);margin-top:14px;line-height:1.5}
 #filewrap{position:relative;overflow:hidden}
 #filewrap input{position:absolute;inset:0;opacity:0;font-size:99px;cursor:pointer}
 
@@ -193,13 +198,14 @@ h2{font-size:20px;margin:0 0 8px}
     <div id="status">Проверка…</div>
     <div id="dl" class="hide"><div id="dlbar"><i id="dlfill"></i></div><div id="dltxt"></div></div>
     <ul id="checks"></ul>
+    <details id="logbox" open><summary>Журнал загрузки движка</summary><pre id="log"></pre></details>
     <div class="row3">
-      <button class="mini" id="retry">Повторить проверку</button>
-      <button class="mini" id="clearcache">Сбросить кэш движка</button>
-      <button class="mini" id="openfile">Открыть файл движка</button>
+      <button class="mini" id="retry">Повторить</button>
+      <button class="mini" id="clearcache">Сбросить кэш</button>
+      <button class="mini" id="openfile">Открыть файл</button>
     </div>
     <div id="filewrap"><button class="ghost">Выбрать файл движка вручную</button><input id="file" type="file" accept=".js,text/javascript"></div>
-    <p class="note">Движок скачивается один раз и сохраняется в памяти браузера. Дальше он запускается без сети. Кнопка «Открыть файл движка» показывает, лежит ли файл в репозитории: должен открыться текст программы, а не страница 404.</p>
+    <p class="note">Журнал показывает точный шаг: адрес, код ответа, размер, способ запуска и результат. По нему видно, где именно останавливается загрузка.</p>
   </div>
 </div>
 
@@ -213,7 +219,7 @@ h2{font-size:20px;margin:0 0 8px}
     <button class="big" id="compile" disabled>Скомпилировать</button>
     <button class="ghost" id="usefile">Использовать файл targets.mind</button>
     <button class="ghost" id="markback">Назад</button>
-    <p class="note">Фото показывайте на матовой печати шириной около 10 см либо на втором устройстве с убавленной яркостью. В кадре фото должно занимать примерно треть ширины экрана, без бликов и под углом не более 45 градусов.</p>
+    <p class="note">Фото показывайте на матовой печати шириной около 10 см либо на втором устройстве с убавленной яркостью. В кадре фото должно занимать примерно треть ширины экрана, без бликов, наклон до 45 градусов.</p>
   </div>
 </div>
 
@@ -232,6 +238,8 @@ h2{font-size:20px;margin:0 0 8px}
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
+var LOG=[];
+function log(s){LOG.push(new Date().toLocaleTimeString('ru-RU')+'  '+s);var p=$('log');if(p){p.textContent=LOG.join('\n');p.scrollTop=p.scrollHeight;}}
 
 var DISHES=[
  {i:0,type:'burger',name:'Бургер Классический',desc:'Говяжья котлета, чеддер, романо, фирменный соус, булочка бриошь',w:320,kcal:640,price:450,d:0.26,tint:'#ff9a3c'},
@@ -241,7 +249,7 @@ var DISHES=[
 var MARKER_M=0.10;
 var SENS={soft:{warm:2,miss:14,cf:0.001,beta:0.08},std:{warm:5,miss:10,cf:0.0008,beta:0.05},hard:{warm:8,miss:8,cf:0.0005,beta:0.03}};
 var P={scale:1,spin:0.35,steam:40,light:1,auto:true,hold:300,sens:'soft',diag:true,dist:2.6,wire:false,grid:false,theme:'coal'};
-var LOCAL=['./mindar-image-three.prod.js','./js/mindar-image-three.prod.js','./vendor/mindar-image-three.prod.js'];
+var LOCAL=['./mindar-image-three.prod.js','./js/mindar-image-three.prod.js','./vendor/mindar-image-three.prod.js','./dist/mindar-image-three.prod.js'];
 var REMOTE=[
  'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
  'https://fastly.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js',
@@ -250,18 +258,21 @@ var REMOTE=[
  'https://registry.npmmirror.com/mind-ar/1.2.5/files/dist/mindar-image-three.prod.js',
  'https://npm.elemecdn.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js'
 ];
+var THREE_LOCAL=['./three.min.js','./js/three.min.js','./vendor/three.min.js'];
+var THREE_MOD=['./three.module.js','./js/three.module.js'];
+var THREE_CDN=['https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js','https://unpkg.com/three@0.150.1/build/three.min.js','https://registry.npmmirror.com/three/0.150.1/files/build/three.min.js'];
 
 var THREE=null,cart={},entries=[],mindar=null,renderer=null,scene=null,camera=null,clock=null;
 var raw=-1,rawSince=0,shown=-1,lastCommit=0,lostAt=0,running=false;
 var events=0,lastEvent='нет',fps=0,fpsN=0,fpsT=0;
 var targetSrc='./targets.mind',srcLabel='файл targets.mind';
-var photos=[null,null,null],photoFull=[null,null,null];
-var T3={r:null,scene:null,cam:null,model:null,steam:null,lights:null,clock:null,raf:0,grid:null,glow:null,
- az:0.7,pol:1.02,taz:0.7,tpol:1.02,dist:2.6,tdist:2.6,spin:0,dust:null,dustSp:null};
+var photos=[null,null,null],photoFull=[null,null,null],curTest=0;
+var T3={r:null,scene:null,cam:null,model:null,steam:null,lights:null,clock:null,raf:0,grid:null,glow:null,dust:null,dustSp:null,
+ az:0.7,pol:1.02,taz:0.7,tpol:1.02,dist:2.6,tdist:2.6,spin:0};
 
 function idb(){return new Promise(function(res,rej){
  if(!window.indexedDB)return rej(new Error('no idb'));
- var r=indexedDB.open('armenu-db2',1);
+ var r=indexedDB.open('armenu-db3',1);
  r.onupgradeneeded=function(){r.result.createObjectStore('kv');};
  r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
 async function idbSet(k,v){try{var db=await idb();return new Promise(function(res){var t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res(true);};t.onerror=function(){res(false);};t.onabort=function(){res(false);};});}catch(e){return false;}}
@@ -278,15 +289,13 @@ function toast(t){var o=$('toast');if(o)o.remove();var e=document.createElement(
  document.body.appendChild(e);setTimeout(function(){if(e.parentNode)e.remove();},1700);}
 function setHint(t,s){$('hinttext').textContent=t;$('hint').dataset.s=s||'scan';$('hint').classList.remove('hide');}
 function mb(n){return (n/1048576).toFixed(2).replace('.',',')+' МБ';}
-function dlShow(got,total,label){
- $('dl').classList.remove('hide');
+function dlShow(got,total,label){$('dl').classList.remove('hide');
  $('dlfill').style.width=total?Math.min(100,Math.round(got/total*100))+'%':'12%';
- $('dltxt').textContent=label+' • '+mb(got)+(total?' из '+mb(total):'');
-}
+ $('dltxt').textContent=label+' • '+mb(got)+(total?' из '+mb(total):'');}
 function dlHide(){$('dl').classList.add('hide');}
 
-function loadCart(){try{JSON.parse(localStorage.getItem('armenu-cart6')||'[]').forEach(function(q,i){if(q>0&&DISHES[i])cart[i]=q;});}catch(e){}}
-function saveCart(){try{localStorage.setItem('armenu-cart6',JSON.stringify(DISHES.map(function(d,i){return cart[i]||0;})));}catch(e){}}
+function loadCart(){try{JSON.parse(localStorage.getItem('armenu-cart7')||'[]').forEach(function(q,i){if(q>0&&DISHES[i])cart[i]=q;});}catch(e){}}
+function saveCart(){try{localStorage.setItem('armenu-cart7',JSON.stringify(DISHES.map(function(d,i){return cart[i]||0;})));}catch(e){}}
 function renderCart(){
  var n=0,t=0;DISHES.forEach(function(d,i){var q=cart[i]||0;n+=q;t+=q*d.price;});
  $('cartbtn').textContent='Корзина: '+n+(n?' • '+t+' р.':'');
@@ -312,97 +321,130 @@ function showCard(d){
  $('card').style.borderTopColor=d.tint;$('card').classList.remove('hide');
 }
 
-function hasEngine(){return !!(window.MINDAR&&window.MINDAR.IMAGE&&window.MINDAR.IMAGE.MindARThree);}
-function getThree(){
- if(window.MINDAR&&window.MINDAR.IMAGE&&window.MINDAR.IMAGE.THREE)return window.MINDAR.IMAGE.THREE;
- if(window.THREE)return window.THREE;
+function findMindAR(){
+ var cands=[];
+ if(window.MINDAR&&window.MINDAR.IMAGE)cands.push(window.MINDAR.IMAGE);
+ if(window.MINDAR)cands.push(window.MINDAR);
+ if(window.MINDAR&&window.MINDAR.IMAGE&&window.MINDAR.IMAGE.default)cands.push(window.MINDAR.IMAGE.default);
+ for(var i=0;i<cands.length;i++)if(cands[i]&&typeof cands[i].MindARThree==='function')return cands[i].MindARThree;
+ if(typeof window.MindARThree==='function')return window.MindARThree;
  return null;
 }
-function execText(text){
+function normalize(){
+ var C=findMindAR();if(!C)return false;
+ window.MINDAR=window.MINDAR||{};window.MINDAR.IMAGE=window.MINDAR.IMAGE||{};
+ window.MINDAR.IMAGE.MindARThree=C;
+ return true;
+}
+function getThree(){
+ if(window.MINDAR&&window.MINDAR.IMAGE&&window.MINDAR.IMAGE.THREE)return window.MINDAR.IMAGE.THREE;
+ if(window.THREE&&window.THREE.Scene)return window.THREE;
+ return null;
+}
+function abs(u){return new URL(u,location.href).href;}
+function looksHTML(t){var s=t.slice(0,300).toLowerCase();return s.indexOf('<!doctype')>=0||s.indexOf('<html')>=0;}
+function tagLoad(url,ms){
+ return new Promise(function(res,rej){
+  var s=document.createElement('script'),done=false;
+  var t=setTimeout(function(){if(done)return;done=true;rej(new Error('таймаут '+ms+' мс'));},ms);
+  s.onload=function(){if(done)return;done=true;clearTimeout(t);res();};
+  s.onerror=function(){if(done)return;done=true;clearTimeout(t);rej(new Error('тег не загрузился'));};
+  s.src=url;document.head.appendChild(s);
+ });
+}
+function blobLoad(text){
  return new Promise(function(res,rej){
   var url=URL.createObjectURL(new Blob([text],{type:'text/javascript'}));
   var s=document.createElement('script');
-  s.onload=function(){URL.revokeObjectURL(url);hasEngine()?res():rej(new Error('в файле нет MindAR'));};
-  s.onerror=function(){URL.revokeObjectURL(url);rej(new Error('файл не исполняется'));};
+  s.onload=function(){URL.revokeObjectURL(url);res();};
+  s.onerror=function(){URL.revokeObjectURL(url);rej(new Error('blob не исполнился'));};
   s.src=url;document.head.appendChild(s);
  });
 }
-function loadTag(url,ms){
- return new Promise(function(res,rej){
-  var s=document.createElement('script'),done=false;
-  var t=setTimeout(function(){if(done)return;done=true;rej(new Error('таймаут'));},ms);
-  s.onload=function(){if(done)return;done=true;clearTimeout(t);hasEngine()?res():rej(new Error('нет MindAR'));};
-  s.onerror=function(){if(done)return;done=true;clearTimeout(t);rej(new Error('недоступен'));};
-  s.src=url;document.head.appendChild(s);
- });
-}
-async function fetchProgress(url,label,stallMs){
+async function grab(url,label){
  var ctl=new AbortController(),last=Date.now();
- var iv=setInterval(function(){if(Date.now()-last>stallMs)ctl.abort();},1000);
+ var iv=setInterval(function(){if(Date.now()-last>25000)ctl.abort();},1000);
  try{
-  var r=await fetch(url,{signal:ctl.signal,cache:'no-cache'});
+  var r=await fetch(url,{signal:ctl.signal,cache:'no-store'});
+  log('GET '+url+' → '+r.status+' '+(r.headers.get('content-type')||'без типа'));
   if(!r.ok)throw new Error('HTTP '+r.status);
   var total=parseInt(r.headers.get('content-length')||'0',10);
-  if(!r.body){var txt=await r.text();dlShow(txt.length,txt.length,label);return txt;}
+  if(!r.body){var t0=await r.text();dlShow(t0.length,t0.length,label);return t0;}
   var reader=r.body.getReader(),chunks=[],got=0;
-  for(;;){
-   var step=await reader.read();
-   if(step.done)break;
-   chunks.push(step.value);got+=step.value.length;last=Date.now();
-   dlShow(got,total,label);
-  }
+  for(;;){var st=await reader.read();if(st.done)break;chunks.push(st.value);got+=st.value.length;last=Date.now();dlShow(got,total,label);}
   var buf=new Uint8Array(got),off=0;
   for(var i=0;i<chunks.length;i++){buf.set(chunks[i],off);off+=chunks[i].length;}
   return new TextDecoder().decode(buf);
  }finally{clearInterval(iv);}
 }
-function validEngine(t){return t&&t.length>200000&&/MindARThree/.test(t);}
-
-async function ensureThree(){
- if(getThree())return true;
- try{await loadTag('./three.min.js',20000);}catch(e){
-  try{await loadTag('https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js',15000);}catch(e2){}
- }
- return !!getThree();
+async function tryExecute(url,text){
+ log('способ 1: обычный тег');
+ try{await tagLoad(abs(url),25000);if(normalize()){log('успех: MindAR найден после тега');return true;}log('тег исполнился, MindAR не появился');}
+ catch(e){log('тег: '+e.message);}
+ log('способ 2: blob');
+ try{await blobLoad(text);if(normalize()){log('успех: MindAR найден после blob');return true;}log('blob исполнился, MindAR не появился');}
+ catch(e){log('blob: '+e.message);}
+ log('способ 3: ES-модуль');
+ try{
+  var ns=await import(abs(url));
+  var C=(ns&&ns.MindARThree)||(ns&&ns.default&&ns.default.MindARThree)||(ns&&ns.default&&ns.default.IMAGE&&ns.default.IMAGE.MindARThree);
+  if(ns&&ns.THREE&&!window.THREE)window.THREE=ns.THREE;
+  if(C){window.MINDAR=window.MINDAR||{};window.MINDAR.IMAGE=window.MINDAR.IMAGE||{};window.MINDAR.IMAGE.MindARThree=C;
+   if(ns.THREE)window.MINDAR.IMAGE.THREE=ns.THREE;log('успех: MindAR найден как модуль');return true;}
+  log('модуль загружен, экспорт MindARThree не найден. Ключи: '+Object.keys(ns||{}).slice(0,12).join(', '));
+ }catch(e){log('модуль: '+e.message);}
+ return false;
 }
-
+async function ensureThree(){
+ if(getThree()){log('THREE уже доступен');return true;}
+ for(var i=0;i<THREE_LOCAL.length;i++){
+  try{await tagLoad(abs(THREE_LOCAL[i]),20000);if(getThree()){log('THREE из '+THREE_LOCAL[i]);return true;}}catch(e){log('THREE '+THREE_LOCAL[i]+': '+e.message);}
+ }
+ for(var j=0;j<THREE_MOD.length;j++){
+  try{var ns=await import(abs(THREE_MOD[j]));if(ns&&ns.Scene){window.THREE=ns;log('THREE модуль '+THREE_MOD[j]);return true;}}catch(e){log('THREE модуль '+THREE_MOD[j]+': '+e.message);}
+ }
+ for(var k=0;k<THREE_CDN.length;k++){
+  try{await tagLoad(THREE_CDN[k],15000);if(getThree()){log('THREE из CDN');return true;}}catch(e){log('THREE CDN: '+e.message);}
+ }
+ return false;
+}
 async function loadEngine(force){
- if(hasEngine()&&getThree())return true;
+ if(normalize()&&getThree())return true;
  if(!force){
-  var cached=await idbGet('engine');
-  if(cached&&validEngine(cached)){
-   check('engine','Движок MindAR','wait','из кэша');
-   try{await execText(cached);await ensureThree();
-    if(hasEngine()&&getThree()){check('engine','Движок MindAR','ok','кэш браузера');dlHide();return true;}
-   }catch(e){}
+  var c=await idbGet('engine');
+  if(c&&c.length>50000&&!looksHTML(c)){
+   log('пробую кэш браузера, '+mb(c.length));
+   try{await blobLoad(c);normalize();}catch(e){log('кэш: '+e.message);}
+   if(normalize()&&await ensureThree()){check('engine','Движок MindAR','ok','кэш браузера');dlHide();return true;}
    await idbDel('engine');
   }
  }
- var lastErr='';
  for(var i=0;i<LOCAL.length;i++){
-  check('engine','Движок MindAR','wait','скачивание');
-  status('Скачивание движка из репозитория…');
-  try{
-   var txt=await fetchProgress(LOCAL[i],'Файл репозитория',20000);
-   if(!validEngine(txt))throw new Error('файл поврежден или это страница 404');
-   await execText(txt);await ensureThree();
-   if(!getThree())throw new Error('нет графической библиотеки');
-   await idbSet('engine',txt);
-   check('engine','Движок MindAR','ok',mb(txt.length)+', репозиторий');
-   dlHide();return true;
-  }catch(e){lastErr=e&&e.message?e.message:'ошибка';}
+  check('engine','Движок MindAR','wait','проверка файла');
+  status('Чтение файла движка из репозитория…');
+  log('--- источник: '+LOCAL[i]);
+  var txt=null;
+  try{txt=await grab(LOCAL[i],'Файл репозитория');}catch(e){log('не получено: '+e.message);continue;}
+  log('получено '+mb(txt.length)+', начало: '+txt.slice(0,90).replace(/\s+/g,' '));
+  if(looksHTML(txt)){log('это HTML-страница, а не скрипт');continue;}
+  if(txt.length<50000){log('файл слишком мал, ожидался примерно 1 МБ');continue;}
+  dlHide();
+  var ok=await tryExecute(LOCAL[i],txt);
+  if(!ok)continue;
+  if(!await ensureThree()){log('MindAR есть, но THREE не найден');check('engine','Движок MindAR','bad','нет THREE');continue;}
+  await idbSet('engine',txt);
+  check('engine','Движок MindAR','ok',mb(txt.length)+', репозиторий');
+  return true;
  }
  dlHide();
  for(var j=0;j<REMOTE.length;j++){
   check('engine','Движок MindAR','wait','зеркало '+(j+1));
   status('Резервный источник '+(j+1)+' из '+REMOTE.length+'…');
-  try{
-   await loadTag(REMOTE[j],15000);await ensureThree();
-   if(!getThree())throw new Error('нет three');
-   check('engine','Движок MindAR','ok','зеркало');return true;
-  }catch(e){lastErr=e&&e.message?e.message:'ошибка';}
+  log('--- зеркало: '+REMOTE[j]);
+  try{await tagLoad(REMOTE[j],15000);if(normalize()&&await ensureThree()){check('engine','Движок MindAR','ok','зеркало');return true;}}
+  catch(e){log('зеркало: '+e.message);}
  }
- check('engine','Движок MindAR','bad',lastErr||'недоступен');
+ check('engine','Движок MindAR','bad','см. журнал');
  return false;
 }
 
@@ -433,20 +475,17 @@ function softTex(){
  var c=document.createElement('canvas');c.width=c.height=64;
  var x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
  gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');
- x.fillStyle=gr;x.fillRect(0,0,64,64);
- return new THREE.CanvasTexture(c);
+ x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);
 }
 function makeSteam(){
  var N=80,pos=new Float32Array(N*3),sp=new Float32Array(N);
  function reset(i,rnd){var a=Math.random()*6.283185,r=Math.random()*0.16;
   pos[i*3]=Math.cos(a)*r;pos[i*3+1]=rnd?Math.random()*0.7:0;pos[i*3+2]=Math.sin(a)*r;sp[i]=0.12+Math.random()*0.14;}
  for(var i=0;i<N;i++)reset(i,true);
- var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
- g.setDrawRange(0,P.steam);
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setDrawRange(0,P.steam);
  var m=new THREE.PointsMaterial({size:0.11,map:softTex(),transparent:true,opacity:0.3,depthWrite:false});
  var p=new THREE.Points(g,m);p.position.y=0.15;p.frustumCulled=false;
- return {obj:p,update:function(dt){
-  var n=Math.round(P.steam);g.setDrawRange(0,n);
+ return {obj:p,update:function(dt){var n=Math.round(P.steam);g.setDrawRange(0,n);
   for(var k=0;k<n;k++){pos[k*3+1]+=sp[k]*dt;if(pos[k*3+1]>0.75)reset(k,false);}
   g.attributes.position.needsUpdate=true;}};
 }
@@ -456,8 +495,7 @@ function makeLights(){
  var k=new THREE.DirectionalLight(0xffffff,1.25);k.position.set(0.8,1.6,1.0);g.add(k);
  var r=new THREE.DirectionalLight(0xff4d8d,0.5);r.position.set(-1.1,0.7,-1.0);g.add(r);
  var f=new THREE.DirectionalLight(0x57d6f0,0.3);f.position.set(1.0,0.4,-0.8);g.add(f);
- g.userData.base=[0.95,1.25,0.5,0.3];g.userData.all=g.children.slice();
- return g;
+ g.userData.base=[0.95,1.25,0.5,0.3];g.userData.all=g.children.slice();return g;
 }
 function applyLight(l){if(l)l.userData.all.forEach(function(o,i){o.intensity=l.userData.base[i]*P.light;});}
 function applyWire(root){root.traverse(function(o){if(o.isMesh&&o.material&&'wireframe' in o.material)o.material.wireframe=P.wire;});}
@@ -465,10 +503,10 @@ function applyScale(en){var k=en.base*en.u*P.scale;en.model.scale.set(k,k,k);}
 function setAuto(v){P.auto=v;var b=$('t-auto');if(b){b.dataset.on=v?'1':'0';b.textContent=v?'Вкл':'Выкл';}}
 
 var TOOLS_AR=[
- {k:'scale',t:'range',min:0.5,max:2,step:0.02,label:'Масштаб',fmt:2},
- {k:'spin',t:'range',min:0,max:1.5,step:0.02,label:'Вращение',fmt:2},
- {k:'steam',t:'range',min:0,max:80,step:1,label:'Пар',fmt:0},
- {k:'light',t:'range',min:0.3,max:2,step:0.02,label:'Свет',fmt:2},
+ {k:'scale',t:'range',min:0.5,max:2,step:0.02,label:'Масштаб'},
+ {k:'spin',t:'range',min:0,max:1.5,step:0.02,label:'Вращение'},
+ {k:'steam',t:'range',min:0,max:80,step:1,label:'Пар'},
+ {k:'light',t:'range',min:0.3,max:2,step:0.02,label:'Свет'},
  {k:'hold',t:'select',label:'Подтверждение',opts:[['0','без паузы'],['300','0,3 с'],['700','0,7 с'],['1500','1,5 с']]},
  {k:'sens',t:'select',label:'Чувствительность',opts:[['soft','Мягкая'],['std','Обычная'],['hard','Строгая']]},
  {k:'auto',t:'toggle',label:'Автовращение'},
@@ -477,11 +515,11 @@ var TOOLS_AR=[
  {k:'shot',t:'button',label:'Снимок'}
 ];
 var TOOLS_TEST=[
- {k:'scale',t:'range',min:0.5,max:2,step:0.02,label:'Масштаб',fmt:2},
- {k:'spin',t:'range',min:0,max:1.5,step:0.02,label:'Вращение',fmt:2},
- {k:'steam',t:'range',min:0,max:80,step:1,label:'Пар',fmt:0},
- {k:'light',t:'range',min:0.3,max:2,step:0.02,label:'Свет',fmt:2},
- {k:'dist',t:'range',min:1.4,max:5,step:0.05,label:'Дистанция',fmt:2},
+ {k:'scale',t:'range',min:0.5,max:2,step:0.02,label:'Масштаб'},
+ {k:'spin',t:'range',min:0,max:1.5,step:0.02,label:'Вращение'},
+ {k:'steam',t:'range',min:0,max:80,step:1,label:'Пар'},
+ {k:'light',t:'range',min:0.3,max:2,step:0.02,label:'Свет'},
+ {k:'dist',t:'range',min:1.4,max:5,step:0.05,label:'Дистанция'},
  {k:'theme',t:'select',label:'Фон',opts:[['coal','Уголь'],['sand','Песок'],['night','Полночь']]},
  {k:'auto',t:'toggle',label:'Автовращение'},
  {k:'wire',t:'toggle',label:'Каркас'},
@@ -496,67 +534,50 @@ function buildTools(list){
   var d=document.createElement('div');d.className='tool'+(cfg.t==='select'?' wide':'');
   if(cfg.t==='range'){
    d.innerHTML='<label>'+cfg.label+' <b id="lv-'+cfg.k+'"></b></label><input id="t-'+cfg.k+'" type="range" min="'+cfg.min+'" max="'+cfg.max+'" step="'+cfg.step+'">';
-   box.appendChild(d);
-   var inp=d.querySelector('input');
-   inp.value=P[cfg.k];
-   inp.oninput=function(){P[cfg.k]=parseFloat(this.value);syncTools();};
+   box.appendChild(d);var inp=d.querySelector('input');inp.value=P[cfg.k];
+   inp.oninput=function(){P[cfg.k]=parseFloat(this.value);if(cfg.k==='dist')T3.tdist=P.dist;syncTools();};
   }else if(cfg.t==='select'){
    var o=cfg.opts.map(function(p){return '<option value="'+p[0]+'">'+p[1]+'</option>';}).join('');
-   d.innerHTML='<label>'+cfg.label+'</label><select id="t-'+cfg.k+'">'+o+'</select>';
-   box.appendChild(d);
+   d.innerHTML='<label>'+cfg.label+'</label><select id="t-'+cfg.k+'">'+o+'</select>';box.appendChild(d);
    var sel=d.querySelector('select');sel.value=String(P[cfg.k]);
-   sel.onchange=function(){
-    var v=this.value;
-    if(cfg.k==='hold')P.hold=parseInt(v,10);else P[cfg.k]=v;
+   sel.onchange=function(){if(cfg.k==='hold')P.hold=parseInt(this.value,10);else P[cfg.k]=this.value;
     if(cfg.k==='sens')toast('Чувствительность изменена, перезапустите камеру');
-    if(cfg.k==='theme')applyTheme();
-   };
+    if(cfg.k==='theme')applyTheme();};
   }else if(cfg.t==='toggle'){
-   d.innerHTML='<label>'+cfg.label+'</label><button class="tg" id="t-'+cfg.k+'"></button>';
-   box.appendChild(d);
+   d.innerHTML='<label>'+cfg.label+'</label><button class="tg" id="t-'+cfg.k+'"></button>';box.appendChild(d);
    d.querySelector('button').onclick=function(){
     if(cfg.k==='auto')setAuto(!P.auto);
-    else{P[cfg.k]=!P[cfg.k];if(cfg.k==='wire'){if(T3.model)applyWire(T3.model);entries.forEach(function(e){applyWire(e.model);});}
+    else{P[cfg.k]=!P[cfg.k];
+     if(cfg.k==='wire'){if(T3.model)applyWire(T3.model);entries.forEach(function(e){applyWire(e.model);});}
      if(cfg.k==='grid'&&T3.grid)T3.grid.visible=P.grid;}
-    syncTools();
-   };
+    syncTools();};
   }else{
-   d.innerHTML='<label>&nbsp;</label><button class="tg" id="t-'+cfg.k+'">'+cfg.label+'</button>';
-   box.appendChild(d);
-   d.querySelector('button').onclick=function(){
-    if(cfg.k==='reset')resetParams();
-    else if(cfg.k==='shot')shot();
-    else if(cfg.k==='random')randomize();
-   };
+   d.innerHTML='<label>&nbsp;</label><button class="tg" id="t-'+cfg.k+'">'+cfg.label+'</button>';box.appendChild(d);
+   d.querySelector('button').onclick=function(){if(cfg.k==='reset')resetParams();else if(cfg.k==='shot')shot();else randomize();};
   }
  });
  syncTools();
 }
 function syncTools(){
  ['scale','spin','steam','light','dist'].forEach(function(k){
-  var i=$('t-'+k),v=$('lv-'+k);
-  if(i){i.value=P[k];}
-  if(v){v.textContent=k==='steam'?String(P[k]):Number(P[k]).toFixed(2);}
- });
+  var i=$('t-'+k),v=$('lv-'+k);if(i)i.value=P[k];
+  if(v)v.textContent=k==='steam'?String(P[k]):Number(P[k]).toFixed(2);});
  ['hold','sens','theme'].forEach(function(k){var s=$('t-'+k);if(s)s.value=String(P[k]);});
  [['auto',P.auto],['diag',P.diag],['wire',P.wire],['grid',P.grid]].forEach(function(p){
-  var b=$('t-'+p[0]);if(b){b.dataset.on=p[1]?'1':'0';b.textContent=p[1]?'Вкл':'Выкл';}
- });
+  var b=$('t-'+p[0]);if(b){b.dataset.on=p[1]?'1':'0';b.textContent=p[1]?'Вкл':'Выкл';}});
  $('diag').classList.toggle('hide',!P.diag||!running);
 }
 function resetParams(){
  P.scale=1;P.spin=0.35;P.steam=40;P.light=1;P.auto=true;P.hold=300;P.sens='soft';P.dist=2.6;P.wire=false;P.grid=false;
  T3.tdist=2.6;T3.taz=0.7;T3.tpol=1.02;T3.spin=0;
  entries.forEach(function(e){e.u=1;applyWire(e.model);});
- if(T3.model)applyWire(T3.model);
- if(T3.grid)T3.grid.visible=false;
+ if(T3.model)applyWire(T3.model);if(T3.grid)T3.grid.visible=false;
  syncTools();toast('Параметры сброшены');
 }
 function randomize(){
  P.scale=0.6+Math.random()*1.2;P.spin=Math.random()*1.4;P.steam=Math.round(Math.random()*80);
  P.light=0.5+Math.random()*1.4;P.dist=1.8+Math.random()*2.6;T3.tdist=P.dist;
- P.theme=['coal','sand','night'][Math.floor(Math.random()*3)];applyTheme();
- syncTools();toast('Случайная сцена');
+ P.theme=['coal','sand','night'][Math.floor(Math.random()*3)];applyTheme();syncTools();toast('Случайная сцена');
 }
 var THEMES={
  coal:'radial-gradient(72% 52% at 28% 8%,#3d2617 0%,transparent 62%),radial-gradient(58% 44% at 88% 94%,#3a1140 0%,transparent 60%),radial-gradient(92% 72% at 50% 50%,#1b1512 0%,#080706 100%)',
@@ -571,81 +592,66 @@ function commit(i,now){shown=i;lastCommit=now;lostAt=0;showCard(DISHES[i]);setHi
 function release(){shown=-1;$('card').classList.add('hide');setHint('Поиск фото блюда','scan');}
 
 function bindPointer(el,get){
+ if(el.__bound)return;el.__bound=true;
  var ptr={},lastX=null,lastD=0;
  function keys(){return Object.keys(ptr);}
  function dist(){var k=keys();if(k.length<2)return 0;var a=ptr[k[0]],b=ptr[k[1]];return Math.hypot(a.x-b.x,a.y-b.y);}
  el.addEventListener('pointerdown',function(e){
   if(el.setPointerCapture)try{el.setPointerCapture(e.pointerId);}catch(err){}
   ptr[e.pointerId]={x:e.clientX,y:e.clientY};var n=keys().length;
-  if(n===1)lastX=e.clientX;if(n===2)lastD=dist();
- });
+  if(n===1)lastX=e.clientX;if(n===2)lastD=dist();});
  el.addEventListener('pointermove',function(e){
   if(!ptr[e.pointerId])return;
-  var prev=ptr[e.pointerId];ptr[e.pointerId]={x:e.clientX,y:e.clientY};
-  var n=keys().length;
+  var prev=ptr[e.pointerId];ptr[e.pointerId]={x:e.clientX,y:e.clientY};var n=keys().length;
   if(el===$('test')){
    if(n===1){T3.taz-=(e.clientX-prev.x)*0.008;T3.tpol=Math.min(1.5,Math.max(0.16,T3.tpol-(e.clientY-prev.y)*0.007));}
    else if(n===2){var d=dist();if(lastD>1){P.dist=Math.min(5,Math.max(1.4,P.dist*(lastD/d)));T3.tdist=P.dist;syncTools();}lastD=d;}
-   return;
-  }
+   return;}
   var en=get();if(!en)return;
   if(n===1&&lastX!==null){en.model.rotation.y+=(e.clientX-lastX)*0.012;lastX=e.clientX;setAuto(false);}
-  else if(n===2){var d2=dist();if(lastD>1){en.u=Math.min(2,Math.max(0.5,en.u*(d2/lastD)));applyScale(en);}lastD=d2;}
- });
+  else if(n===2){var d2=dist();if(lastD>1){en.u=Math.min(2,Math.max(0.5,en.u*(d2/lastD)));applyScale(en);}lastD=d2;}});
  function up(e){delete ptr[e.pointerId];var k=keys();lastX=k.length===1?ptr[k[0]].x:null;lastD=0;}
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);
- el.addEventListener('wheel',function(e){
-  e.preventDefault();
+ el.addEventListener('wheel',function(e){e.preventDefault();
   if(el===$('test')){P.dist=Math.min(5,Math.max(1.4,P.dist*Math.exp(e.deltaY*0.0012)));T3.tdist=P.dist;syncTools();return;}
-  var en=get();if(!en)return;en.u=Math.min(2,Math.max(0.5,en.u*(e.deltaY<0?1.06:0.94)));applyScale(en);
- },{passive:false});
+  var en=get();if(!en)return;en.u=Math.min(2,Math.max(0.5,en.u*(e.deltaY<0?1.06:0.94)));applyScale(en);},{passive:false});
 }
-
 function stopAR(){
  running=false;
  if(renderer)try{renderer.setAnimationLoop(null);}catch(e){}
  try{if(mindar)mindar.stop();}catch(e){}
- entries=[];mindar=null;renderer=null;scene=null;camera=null;
- $('ar').innerHTML='';raw=-1;shown=-1;
+ entries=[];mindar=null;renderer=null;scene=null;camera=null;$('ar').innerHTML='';raw=-1;shown=-1;
 }
 async function startAR(){
  $('go').disabled=true;$('go').textContent='Запуск камеры…';status('');
  stopTest();
  try{
-  THREE=getThree();
-  if(!THREE)throw new Error('Графическая библиотека не загружена');
+  THREE=getThree();if(!THREE)throw new Error('Графическая библиотека не загружена');
   $('home').classList.add('hide');$('marks').classList.add('hide');
   $('ar').classList.remove('hide');$('bar').classList.remove('hide');
   $('tools').classList.remove('hide');$('chips').classList.add('hide');
-  buildTools(TOOLS_AR);
-  setHint('Запуск камеры…','scan');
+  buildTools(TOOLS_AR);setHint('Запуск камеры…','scan');
   var s=SENS[P.sens];
   mindar=new window.MINDAR.IMAGE.MindARThree({
    container:$('ar'),imageTargetSrc:targetSrc,maxTrack:1,
    filterMinCF:s.cf,filterBeta:s.beta,warmupTolerance:s.warm,missTolerance:s.miss,
-   uiLoading:'no',uiScanning:'no',uiError:'no'
-  });
+   uiLoading:'no',uiScanning:'no',uiError:'no'});
   renderer=mindar.renderer;scene=mindar.scene;camera=mindar.camera;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
   entries=[];
   DISHES.forEach(function(d,i){
    var anchor=mindar.addAnchor(i);
    var pivot=new THREE.Group();pivot.rotation.x=Math.PI/2;pivot.visible=false;
-   var model=dishModel(d.type);
-   var base=d.d/MARKER_M;model.scale.set(base,base,base);
+   var model=dishModel(d.type);var base=d.d/MARKER_M;model.scale.set(base,base,base);
    var st=makeSteam();model.add(st.obj);pivot.add(model);
-   var lights=makeLights();
-   anchor.group.add(pivot);anchor.group.add(lights);
+   var lights=makeLights();anchor.group.add(pivot);anchor.group.add(lights);
    entries.push({pivot:pivot,model:model,steam:st.update,lights:lights,base:base,u:1});
    anchor.onTargetFound=function(){markFound(i);};
-   anchor.onTargetLost=function(){markLost(i);};
-  });
+   anchor.onTargetLost=function(){markLost(i);};});
   await Promise.race([mindar.start(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('Камера не ответила за 25 секунд'));},25000);})]);
   bindPointer($('ar'),function(){return entries[shown];});
-  clock=new THREE.Clock();
-  raw=-1;shown=-1;lostAt=0;lastCommit=0;events=0;lastEvent='нет';running=true;
-  syncTools();
-  renderer.setAnimationLoop(tick);
+  clock=new THREE.Clock();raw=-1;shown=-1;lostAt=0;lastCommit=0;events=0;lastEvent='нет';running=true;
+  syncTools();renderer.setAnimationLoop(tick);
   setHint('Наведите камеру на фото блюда','scan');
  }catch(err){
   stopAR();
@@ -655,7 +661,7 @@ async function startAR(){
   else if(nm==='NotReadableError')ms='Камера занята другим приложением.';
   $('ar').classList.add('hide');$('bar').classList.add('hide');$('tools').classList.add('hide');
   $('hint').classList.add('hide');$('card').classList.add('hide');$('diag').classList.add('hide');
-  $('home').classList.remove('hide');status(ms,'bad');
+  $('home').classList.remove('hide');status(ms,'bad');log('камера: '+ms);
  }
  $('go').disabled=false;$('go').textContent='Открыть камеру';
 }
@@ -668,56 +674,44 @@ function tick(){
    if(now-rawSince>=P.hold&&(shown<0||now-lastCommit>800))commit(raw,now);
    else setHint('Подтверждение цели №'+(raw+1),'scan');
   }else lostAt=0;
- }else if(shown>=0){
-  if(now-lostAt>500)release();else setHint('Цель потеряна, удерживаю блюдо','warn');
- }
+ }else if(shown>=0){if(now-lostAt>500)release();else setHint('Цель потеряна, удерживаю блюдо','warn');}
  for(var i=0;i<entries.length;i++){
-  var e=entries[i],vis=(i===shown);e.pivot.visible=vis;
-  if(!vis)continue;
+  var e=entries[i],vis=(i===shown);e.pivot.visible=vis;if(!vis)continue;
   if(P.auto)e.model.rotation.y+=P.spin*dt;
-  applyScale(e);applyLight(e.lights);e.steam(dt);
- }
+  applyScale(e);applyLight(e.lights);e.steam(dt);}
  renderer.render(scene,camera);
- if(P.diag){
-  var v=$('ar').querySelector('video');
-  $('diag').textContent=srcLabel+' • событий '+events+' • '+lastEvent+' • активно '+(shown<0?'нет':(shown+1))+' • '+(v?v.videoWidth+'x'+v.videoHeight:'камера')+' • '+fps+' fps';
- }
+ if(P.diag){var v=$('ar').querySelector('video');
+  $('diag').textContent=srcLabel+' • событий '+events+' • '+lastEvent+' • активно '+(shown<0?'нет':(shown+1))+' • '+(v?v.videoWidth+'x'+v.videoHeight:'камера')+' • '+fps+' fps';}
 }
-
 function stopTest(){
  if(T3.raf)cancelAnimationFrame(T3.raf);T3.raf=0;
  if(T3.r){try{T3.r.dispose();}catch(e){}if(T3.r.domElement.parentNode)T3.r.domElement.remove();}
  T3.r=null;T3.scene=null;T3.cam=null;T3.model=null;T3.grid=null;T3.dust=null;
 }
 function startTest(){
- stopAR();
- THREE=getThree();
+ stopAR();THREE=getThree();
  if(!THREE){toast('Графическая библиотека не загружена');return;}
  $('home').classList.add('hide');$('marks').classList.add('hide');
  $('test').classList.remove('hide');$('bar').classList.remove('hide');
- $('tools').classList.remove('hide');$('chips').classList.remove('hide');
- $('diag').classList.add('hide');
+ $('tools').classList.remove('hide');$('chips').classList.remove('hide');$('diag').classList.add('hide');
  applyTheme();buildTools(TOOLS_TEST);buildChips();
  T3.r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
  T3.r.setPixelRatio(Math.min(window.devicePixelRatio,2));
  T3.r.setSize(window.innerWidth,window.innerHeight);
  $('test').appendChild(T3.r.domElement);
- T3.scene=new THREE.Scene();
- T3.scene.fog=new THREE.FogExp2(0x120f0d,0.16);
+ T3.scene=new THREE.Scene();T3.scene.fog=new THREE.FogExp2(0x120f0d,0.16);
  T3.cam=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,0.05,60);
  T3.lights=makeLights();T3.scene.add(T3.lights);
  T3.grid=new THREE.GridHelper(6,24,0xff9a3c,0x3e3128);
- T3.grid.material.transparent=true;T3.grid.material.opacity=0.3;T3.grid.visible=P.grid;
- T3.scene.add(T3.grid);
- var glowMat=new THREE.SpriteMaterial({map:softTex(),color:0xff8a3c,blending:THREE.AdditiveBlending,transparent:true,opacity:0.5,depthWrite:false});
- T3.glow=new THREE.Sprite(glowMat);T3.glow.scale.set(2.2,2.2,1);T3.glow.position.y=0.02;T3.scene.add(T3.glow);
+ T3.grid.material.transparent=true;T3.grid.material.opacity=0.3;T3.grid.visible=P.grid;T3.scene.add(T3.grid);
+ T3.glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex(),color:0xff8a3c,blending:THREE.AdditiveBlending,transparent:true,opacity:0.5,depthWrite:false}));
+ T3.glow.scale.set(2.2,2.2,1);T3.glow.position.y=0.02;T3.scene.add(T3.glow);
  var DN=70,dp=new Float32Array(DN*3);T3.dustSp=new Float32Array(DN);
  for(var i=0;i<DN;i++){dp[i*3]=(Math.random()-0.5)*4.4;dp[i*3+1]=Math.random()*2.4;dp[i*3+2]=(Math.random()-0.5)*4.4;T3.dustSp[i]=0.02+Math.random()*0.06;}
  var dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
  T3.dust=new THREE.Points(dg,new THREE.PointsMaterial({size:0.03,map:softTex(),color:0xffc46b,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
  T3.dust.frustumCulled=false;T3.scene.add(T3.dust);
- setDish(0);
- T3.clock=new THREE.Clock();T3.spin=0;
+ setDish(curTest);T3.clock=new THREE.Clock();T3.spin=0;
  bindPointer($('test'),function(){return null;});
  setHint('Перетаскивание вращает сцену, колесо и щипок меняют расстояние','lock');
  var loop=function(){
@@ -730,39 +724,29 @@ function startTest(){
   if(P.auto)T3.spin+=P.spin*dt;
   if(T3.model){T3.model.rotation.y=T3.spin;var k=P.scale;T3.model.scale.set(k,k,k);}
   if(T3.steam)T3.steam.update(dt);
-  applyLight(T3.lights);
-  T3.glow.material.opacity=0.22+P.light*0.2;
+  applyLight(T3.lights);T3.glow.material.opacity=0.22+P.light*0.2;
   var arr=T3.dust.geometry.attributes.position.array;
   for(var j=0;j<DN;j++){arr[j*3+1]+=T3.dustSp[j]*dt;if(arr[j*3+1]>2.5)arr[j*3+1]=0;}
   T3.dust.geometry.attributes.position.needsUpdate=true;
   T3.r.setSize(window.innerWidth,window.innerHeight);
   T3.cam.aspect=window.innerWidth/Math.max(1,window.innerHeight);T3.cam.updateProjectionMatrix();
-  T3.r.render(T3.scene,T3.cam);
- };
+  T3.r.render(T3.scene,T3.cam);};
  loop();
 }
 function setDish(i){
  if(!T3.scene)return;
  if(T3.model){T3.scene.remove(T3.model);T3.model.traverse(function(o){if(o.isMesh){o.geometry.dispose();o.material.dispose();}});}
- T3.model=dishModel(DISHES[i].type);
- T3.steam=makeSteam();T3.model.add(T3.steam.obj);
- applyWire(T3.model);
- T3.scene.add(T3.model);
- showCard(DISHES[i]);
+ T3.model=dishModel(DISHES[i].type);T3.steam=makeSteam();T3.model.add(T3.steam.obj);
+ applyWire(T3.model);T3.scene.add(T3.model);showCard(DISHES[i]);
 }
-var curTest=0;
 function buildChips(){
  var c=$('chips');c.innerHTML='';
  DISHES.forEach(function(d,i){
   var b=document.createElement('button');b.className='chip';b.textContent=d.name;b.dataset.on=i===curTest?'1':'0';
-  b.onclick=function(){curTest=i;setDish(i);buildChips();};
-  c.appendChild(b);
- });
+  b.onclick=function(){curTest=i;setDish(i);buildChips();};c.appendChild(b);});
 }
-
-function stopAll(){stopAR();stopTest();}
 function showScreen(name){
- stopAll();
+ stopAR();stopTest();
  $('ar').classList.add('hide');$('test').classList.add('hide');
  $('bar').classList.add('hide');$('tools').classList.add('hide');$('chips').classList.add('hide');
  $('hint').classList.add('hide');$('card').classList.add('hide');$('diag').classList.add('hide');
@@ -789,7 +773,6 @@ function shot(){
   document.body.appendChild(a);a.click();a.remove();toast('Снимок сохранен');
  }catch(e){toast('Снимок недоступен');}
 }
-
 function buildSlots(){
  var box=$('slots');box.innerHTML='';
  DISHES.forEach(function(d,i){
@@ -802,13 +785,9 @@ function buildSlots(){
   var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
   inp.onchange=function(ev){var f=ev.target.files&&ev.target.files[0];if(!f)return;readPhoto(f,i);};
   up.appendChild(inp);row.appendChild(up);
-  if(photos[i]){
-   var fs=document.createElement('button');fs.textContent='На весь экран';
-   fs.onclick=function(){$('fullimg').src=photoFull[i]||photos[i];$('full').classList.remove('hide');};
-   row.appendChild(fs);
-  }
-  s.appendChild(row);box.appendChild(s);
- });
+  if(photos[i]){var fs=document.createElement('button');fs.textContent='На весь экран';
+   fs.onclick=function(){$('fullimg').src=photoFull[i]||photos[i];$('full').classList.remove('hide');};row.appendChild(fs);}
+  s.appendChild(row);box.appendChild(s);});
  $('compile').disabled=!photos.some(function(p){return !!p;});
 }
 function readPhoto(file,i){
@@ -825,16 +804,14 @@ function readPhoto(file,i){
    c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);
    photos[i]=c2.toDataURL('image/jpeg',0.8);
    idbSet('photos',photos);idbSet('photosFull',photoFull);
-   buildSlots();toast('Фото цели №'+(i+1)+' загружено');
-  };
-  im.src=String(r.result);
- };
+   buildSlots();toast('Фото цели №'+(i+1)+' загружено');};
+  im.src=String(r.result);};
  r.readAsDataURL(file);
 }
 async function ensureCompiler(){
  if(window.MINDAR&&window.MINDAR.IMAGE&&window.MINDAR.IMAGE.Compiler)return window.MINDAR.IMAGE.Compiler;
  var keep=window.MINDAR?window.MINDAR.IMAGE:null;
- try{await loadTag('./mindar-image.prod.js',25000);}catch(e){return null;}
+ try{await tagLoad(abs('./mindar-image.prod.js'),25000);}catch(e){log('компилятор: '+e.message);return null;}
  var C=window.MINDAR.IMAGE.Compiler;
  if(keep)window.MINDAR.IMAGE=Object.assign({},window.MINDAR.IMAGE,keep);
  return C||null;
@@ -847,23 +824,19 @@ async function compile(){
   if(!photos[i])continue;
   var im=new Image();
   await new Promise(function(res,rej){im.onload=res;im.onerror=rej;im.src=photoFull[i]||photos[i];});
-  imgs.push(im);
- }
+  imgs.push(im);}
  if(!imgs.length)return;
  $('compile').disabled=true;$('progtxt').textContent='Компиляция, не закрывайте страницу…';
  try{
   var compiler=new C();
   await compiler.compileImageTargets(imgs,function(p){
-   $('progfill').style.width=Math.round(p)+'%';
-   $('progtxt').textContent='Компиляция '+Math.round(p)+'%';
-  });
+   $('progfill').style.width=Math.round(p)+'%';$('progtxt').textContent='Компиляция '+Math.round(p)+'%';});
   var buf=await compiler.exportData();
   await idbSet('mind',buf);
   targetSrc=URL.createObjectURL(new Blob([buf],{type:'application/octet-stream'}));
   srcLabel='скомпилировано в приложении';
   check('tgt','Маркеры','ok',Math.round((buf.byteLength||0)/1024)+' КБ, свои');
-  $('progfill').style.width='100%';
-  $('progtxt').textContent='Готово. Целей: '+imgs.length+'. Откройте камеру.';
+  $('progfill').style.width='100%';$('progtxt').textContent='Готово. Целей: '+imgs.length+'. Откройте камеру.';
   toast('Маркеры скомпилированы');
  }catch(e){$('progtxt').textContent='Ошибка компиляции: '+(e&&e.message?e.message:'неизвестно');}
  $('compile').disabled=false;
@@ -878,10 +851,8 @@ $('usefile').onclick=async function(){
  await idbDel('mind');targetSrc='./targets.mind';srcLabel='файл targets.mind';
  try{var r=await fetch('./targets.mind',{cache:'no-cache'});
   if(r.ok){var b=await r.arrayBuffer();check('tgt','Маркеры','ok',Math.round(b.byteLength/1024)+' КБ, файл');}
-  else check('tgt','Маркеры','bad','HTTP '+r.status);
- }catch(e){check('tgt','Маркеры','bad','не найден');}
- toast('Выбран файл targets.mind');
-};
+  else check('tgt','Маркеры','bad','HTTP '+r.status);}catch(e){check('tgt','Маркеры','bad','не найден');}
+ toast('Выбран файл targets.mind');};
 $('fullclose').onclick=function(){$('full').classList.add('hide');};
 $('full').onclick=function(e){if(e.target===this)this.classList.add('hide');};
 $('backbtn').onclick=function(){showScreen('home');};
@@ -892,46 +863,44 @@ $('clear').onclick=function(){cart={};saveCart();renderCart();toast('Корзи�
 $('add').onclick=function(){
  var i=running?shown:curTest;
  if(running&&shown<0){setHint('Сначала наведите камеру на фото','warn');return;}
- cart[i]=(cart[i]||0)+1;saveCart();renderCart();toast('Добавлено: '+DISHES[i].name);
-};
+ cart[i]=(cart[i]||0)+1;saveCart();renderCart();toast('Добавлено: '+DISHES[i].name);};
 $('retry').onclick=function(){boot(true);};
-$('clearcache').onclick=async function(){await idbDel('engine');try{localStorage.removeItem('mindar-src');}catch(e){}toast('Кэш движка очищен');boot(true);};
-$('openfile').onclick=function(){window.open('./mindar-image-three.prod.js','_blank');};
+$('clearcache').onclick=async function(){await idbDel('engine');toast('Кэш движка очищен');boot(true);};
+$('openfile').onclick=function(){window.open(abs('./mindar-image-three.prod.js'),'_blank');};
 $('file').onchange=function(e){
  var f=e.target.files&&e.target.files[0];if(!f)return;
  var r=new FileReader();
  r.onload=async function(){
   var txt=String(r.result);
-  if(!validEngine(txt)){status('Выбран не тот файл. Нужен mindar-image-three.prod.js','bad');return;}
-  try{
-   await execText(txt);await ensureThree();await idbSet('engine',txt);
+  if(txt.length<50000||looksHTML(txt)){status('Это не файл движка. Нужен mindar-image-three.prod.js','bad');return;}
+  var ok=false;
+  try{await blobLoad(txt);ok=normalize();}catch(err){log('ручной blob: '+err.message);}
+  if(ok&&await ensureThree()){
+   await idbSet('engine',txt);
    check('engine','Движок MindAR','ok',mb(txt.length)+', вручную');
    status('Движок загружен вручную и сохранен','ok');
    $('go').disabled=false;$('go').textContent='Открыть камеру';$('go').onclick=startAR;
-  }catch(err){status('Файл не подошел: '+(err.message||''),'bad');}
- };
- r.readAsText(f);
-};
+  }else status('Файл загружен, но MindAR или THREE не появились. Смотрите журнал.','bad');};
+ r.readAsText(f);};
 window.addEventListener('resize',function(){if(T3.r)T3.r.setSize(window.innerWidth,window.innerHeight);});
 document.addEventListener('visibilitychange',function(){
  if(document.hidden){
   if(renderer){running=false;try{renderer.setAnimationLoop(null);}catch(e){}}
   if(T3.raf){cancelAnimationFrame(T3.raf);T3.raf=0;}
- }else{
-  if(renderer&&!$('ar').classList.contains('hide')){running=true;clock.getDelta();renderer.setAnimationLoop(tick);}
- }
+ }else if(renderer&&!$('ar').classList.contains('hide')){running=true;clock.getDelta();renderer.setAnimationLoop(tick);}
 });
 
 loadCart();renderCart();
 
 async function boot(force){
  $('go').disabled=true;$('go').textContent='Загрузка движка…';
+ log('=== запуск проверки ===');
  var secure=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
  check('sec','Соединение',secure?'ok':'bad',secure?'https':'нужен https');
  var cam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
  check('cam','Камера',cam?'ok':'bad',cam?'есть':'нет API');
- var stored=await idbGet('photos');if(stored&&stored.length)photos=stored;
- var storedFull=await idbGet('photosFull');if(storedFull&&storedFull.length)photoFull=storedFull;
+ var sp=await idbGet('photos');if(sp&&sp.length)photos=sp;
+ var sf=await idbGet('photosFull');if(sf&&sf.length)photoFull=sf;
  var buf=await idbGet('mind');
  if(buf){
   targetSrc=URL.createObjectURL(new Blob([buf],{type:'application/octet-stream'}));
@@ -939,20 +908,19 @@ async function boot(force){
   check('tgt','Маркеры','ok',Math.round((buf.byteLength||0)/1024)+' КБ, свои');
  }else{
   try{var r=await fetch('./targets.mind',{cache:'no-cache'});
+   log('targets.mind → '+r.status);
    if(r.ok){var b=await r.arrayBuffer();check('tgt','Маркеры','ok',Math.round(b.byteLength/1024)+' КБ, файл');}
-   else check('tgt','Маркеры','bad','HTTP '+r.status);
-  }catch(e){check('tgt','Маркеры','bad','не найден');}
+   else check('tgt','Маркеры','bad','HTTP '+r.status);}
+  catch(e){check('tgt','Маркеры','bad','не найден');}
  }
  var eng=await loadEngine(force);
- dlHide();
- $('go').disabled=false;
+ dlHide();$('go').disabled=false;
  if(secure&&cam&&eng){
   $('go').textContent='Открыть камеру';$('go').onclick=startAR;
   status('Готово. Движок работает, маркеры на месте.','ok');
  }else{
-  $('go').textContent='Движок недоступен';
-  $('go').onclick=function(){boot(true);};
-  if(!eng)status('Файл движка не скачался. Нажмите «Открыть файл движка»: если там 404, запустите workflow engine.yml еще раз.','bad');
+  $('go').textContent='Повторить загрузку движка';$('go').onclick=function(){boot(true);};
+  if(!eng)status('Движок не запустился. Раскройте журнал: там указан точный шаг и причина.','bad');
   else if(!secure)status('Нужен адрес https, откройте ссылку GitHub Pages.','bad');
   else status('Откройте ссылку в Chrome или Safari, не в браузере мессенджера.','bad');
  }
