@@ -1,0 +1,24 @@
+name: vendor
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm pack mind-ar@1.2.5
+          tar -xzf mind-ar-1.2.5.tgz
+          cp package/dist/mindar-image-three.prod.js ./mindar-image-three.prod.js
+          rm -rf package mind-ar-1.2.5.tgz
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add mindar-image-three.prod.js
+          git commit -m "Add MindAR engine" || echo "nothing to commit"
+          git push
